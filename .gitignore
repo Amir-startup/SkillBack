@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+.env
+.env.local
+*.log
+_unpacked
+_extract.js
+_extract.txt
+_script_head.txt
