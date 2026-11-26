@@ -185,3 +185,11 @@ create policy "Users send messages" on public.messages for insert with check (au
 -- -----------------------------------------------
 alter publication supabase_realtime add table public.messages;
 alter publication supabase_realtime add table public.exchanges;
+
+-- -----------------------------------------------
+-- PERMISSIONS / GRANTS (Required for Supabase Client & PostgREST)
+-- -----------------------------------------------
+grant usage on schema public to anon, authenticated;
+grant all on all tables in schema public to anon, authenticated;
+grant all on all sequences in schema public to anon, authenticated;
+grant all on all routines in schema public to anon, authenticated;

@@ -1,6 +1,6 @@
 import { createHmac, timingSafeEqual } from "crypto";
 
-const secret = () => process.env.BOT_SECRET || "skillback-demo-secret";
+const secret = () => process.env.BOT_SECRET || "skillback-bot-secret";
 
 export const CAPTCHA_TILES = [
   { id: "laptop", emoji: "💻", label: "Ноутбук", ok: true },

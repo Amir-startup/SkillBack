@@ -474,67 +474,90 @@ export default function HomePage() {
           </div>
 
           <div className="grid-3">
-            {mentors.map((mentor) => (
-              <article
-                className="card mentor-card feature-card"
-                key={mentor.slug}
-                style={{ cursor: "pointer" }}
+            {mentors.length === 0 ? (
+              <div
+                className="card"
+                style={{
+                  gridColumn: "1 / -1",
+                  textAlign: "center",
+                  padding: "48px 24px",
+                  color: "rgba(255,255,255,0.4)",
+                }}
               >
-                <div className="spread">
-                  <div
-                    className="avatar"
-                    style={{
-                      background: mentor.tone,
-                      color: "#12142b",
-                      fontWeight: 800,
-                    }}
-                  >
-                    {mentor.initials}
+                <div style={{ fontSize: 36, marginBottom: 12 }}>🤝</div>
+                <h3 style={{ color: "white", margin: "0 0 8px" }}>
+                  Тіркеліп, өз дағдыларыңызды ұсыныңыз!
+                </h3>
+                <p style={{ margin: "0 0 20px", fontSize: 14 }}>
+                  Платформада бірінші болып тәлімгер болыңыз және басқалардан үйреніңіз.
+                </p>
+                <Link className="btn btn-gradient btn-sm" href="/signup">
+                  Тіркелу →
+                </Link>
+              </div>
+            ) : (
+              mentors.map((mentor) => (
+                <article
+                  className="card mentor-card feature-card"
+                  key={mentor.slug}
+                  style={{ cursor: "pointer" }}
+                >
+                  <div className="spread">
+                    <div
+                      className="avatar"
+                      style={{
+                        background: mentor.tone,
+                        color: "#12142b",
+                        fontWeight: 800,
+                      }}
+                    >
+                      {mentor.initials}
+                    </div>
+                    <div
+                      className="match"
+                      style={{ ["--p" as string]: mentor.match }}
+                    >
+                      <span style={{ color: "white" }}>{mentor.match}%</span>
+                    </div>
                   </div>
-                  <div
-                    className="match"
-                    style={{ ["--p" as string]: mentor.match }}
+                  <h3>{mentor.name}</h3>
+                  <p
+                    className="small"
+                    style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
                   >
-                    <span style={{ color: "white" }}>{mentor.match}%</span>
+                    {mentor.rating}★ · {mentor.lessons} сабақ · {mentor.city}
+                  </p>
+                  <p
+                    className="small"
+                    style={{ color: "rgba(255,255,255,0.6)", marginTop: 12 }}
+                  >
+                    <b style={{ color: "rgba(255,255,255,0.8)" }}>Үйретеді</b>
+                  </p>
+                  <div className="tags">
+                    {mentor.teachTags.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
                   </div>
-                </div>
-                <h3>{mentor.name}</h3>
-                <p
-                  className="small"
-                  style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
-                >
-                  {mentor.rating}★ · {mentor.lessons} сабақ · {mentor.city}
-                </p>
-                <p
-                  className="small"
-                  style={{ color: "rgba(255,255,255,0.6)", marginTop: 12 }}
-                >
-                  <b style={{ color: "rgba(255,255,255,0.8)" }}>Үйретеді</b>
-                </p>
-                <div className="tags">
-                  {mentor.teachTags.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <p
-                  className="small"
-                  style={{ color: "rgba(255,255,255,0.6)", marginTop: 10 }}
-                >
-                  <b style={{ color: "rgba(255,255,255,0.8)" }}>
-                    Үйренгісі келеді
-                  </b>
-                </p>
-                <div className="tags">
-                  {mentor.learnTags.map((tag) => (
-                    <span className="tag" key={tag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </article>
-            ))}
+                  <p
+                    className="small"
+                    style={{ color: "rgba(255,255,255,0.6)", marginTop: 10 }}
+                  >
+                    <b style={{ color: "rgba(255,255,255,0.8)" }}>
+                      Үйренгісі келеді
+                    </b>
+                  </p>
+                  <div className="tags">
+                    {mentor.learnTags.map((tag) => (
+                      <span className="tag" key={tag}>
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </article>
+              ))
+            )}
           </div>
         </section>
 
@@ -547,51 +570,66 @@ export default function HomePage() {
           <div className="bento">
             <div>
               <h2 style={{ marginBottom: 20 }}>Жақын топтық сессиялар</h2>
-              <div className="list">
-                {sessions.map((session) => (
-                  <article className="card" key={session.id}>
-                    <div className="spread">
-                      <div>
-                        <p
-                          className="small muted"
-                          style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
-                        >
-                          {session.dateLabel} · {session.time} ·{" "}
-                          {session.duration} мин
-                        </p>
-                        <h3
-                          style={{
-                            margin: "6px 0",
-                            color: "white",
-                            fontSize: 16,
-                          }}
-                        >
-                          {session.title}
-                        </h3>
-                        <p
-                          className="small muted"
-                          style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
-                        >
-                          Жүргізуші {session.host} · {session.seats} орын қалды
-                        </p>
-                      </div>
-                      <div style={{ textAlign: "right", flexShrink: 0 }}>
-                        <div className="pill pill-lime">
-                          {session.cost} кредит
-                        </div>
-                        <div style={{ marginTop: 10 }}>
-                          <Link
-                            className="btn btn-gradient btn-sm"
-                            href="/signup"
+              {sessions.length === 0 ? (
+                <div
+                  className="card"
+                  style={{
+                    padding: "36px 20px",
+                    textAlign: "center",
+                    color: "rgba(255,255,255,0.4)",
+                  }}
+                >
+                  <p style={{ margin: 0, fontSize: 14 }}>
+                    Жаңа топтық сессиялар жарияланған кезде осы жерде көрінеді.
+                  </p>
+                </div>
+              ) : (
+                <div className="list">
+                  {sessions.map((session) => (
+                    <article className="card" key={session.id}>
+                      <div className="spread">
+                        <div>
+                          <p
+                            className="small muted"
+                            style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
                           >
-                            Жазылу
-                          </Link>
+                            {session.dateLabel} · {session.time} ·{" "}
+                            {session.duration} мин
+                          </p>
+                          <h3
+                            style={{
+                              margin: "6px 0",
+                              color: "white",
+                              fontSize: 16,
+                            }}
+                          >
+                            {session.title}
+                          </h3>
+                          <p
+                            className="small muted"
+                            style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
+                          >
+                            Жүргізуші {session.host} · {session.seats} орын қалды
+                          </p>
+                        </div>
+                        <div style={{ textAlign: "right", flexShrink: 0 }}>
+                          <div className="pill pill-lime">
+                            {session.cost} кредит
+                          </div>
+                          <div style={{ marginTop: 10 }}>
+                            <Link
+                              className="btn btn-gradient btn-sm"
+                              href="/signup"
+                            >
+                              Жазылу
+                            </Link>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                    </article>
+                  ))}
+                </div>
+              )}
             </div>
 
             <aside className="dark-card">
@@ -720,7 +758,7 @@ export default function HomePage() {
                 }}
               >
                 Кірер алдында басқа сайттардағыдай қысқа бот тексеруі бар.
-                Демо аккаунт бірден ашылады.
+                Жүйеге тіркеліп, бірден сабақ алмасуды бастаңыз.
               </p>
             </div>
             <Link

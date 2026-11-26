@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import BotCheck from "@/components/BotCheck";
-import { demoPassword, loginLocal, signupLocal, setRemoteUser } from "@/lib/store";
+import { setRemoteUser } from "@/lib/store";
 
 function Mark() {
   return (
@@ -68,25 +68,22 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
       return;
     }
     try {
-      if (data.mode === "local") {
-        if (mode === "signup") signupLocal({ name, email, password });
-        else loginLocal(email, password);
-      } else if (data.user) {
+      if (data.user) {
         setRemoteUser({
           id: data.user.id,
           email: data.user.email,
           name: data.user.name ?? name,
           initials: data.user.initials ?? name.slice(0, 2).toUpperCase(),
-          city: "Алматы",
-          credits: 12,
-          teaches: ["Excel", "Аналитика"],
-          learns: ["Figma", "UI-дизайн"],
+          city: data.user.city ?? "",
+          credits: data.user.credits ?? 0,
+          teaches: data.user.teaches ?? [],
+          learns: data.user.learns ?? [],
           remote: true,
         });
       }
       if (data.needsEmail) {
         setInfo(
-          "Supabase поштаны растауды күтіп тұр. Демо үшін кіру бетіндегі дайын аккаунтты ашыңыз."
+          "Тіркелуді аяқтау үшін электрондық поштаңызға жіберілген растау сілтемесін ашыңыз."
         );
         setBusy(false);
         return;
@@ -96,14 +93,6 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
       setError(err instanceof Error ? err.message : "Қате шықты.");
       setBusy(false);
     }
-  }
-
-  function fillDemo() {
-    setEmail("timur@skillback.kz");
-    setPassword(demoPassword);
-    setInfo(
-      "Демо аккаунт толтырылды. Төмендегі тексеруден өтіп, кіріңіз."
-    );
   }
 
   return (
@@ -146,7 +135,7 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
             <input
               value={name}
               onChange={(e) => setName(e.target.value)}
-              placeholder="Тимур Нұрлан"
+              placeholder="Асқар Серік"
               required
             />
           </label>
@@ -157,7 +146,7 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="timur@skillback.kz"
+            placeholder="user@example.com"
             required
           />
         </label>
@@ -245,25 +234,6 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
             ? "Аккаунт ашу →"
             : "Кіру →"}
         </button>
-
-        {mode === "login" && (
-          <button
-            className="btn"
-            style={{
-              width: "100%",
-              marginTop: 8,
-              background: "rgba(255,255,255,0.06)",
-              color: "rgba(255,255,255,0.6)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              padding: "12px",
-              fontSize: 14,
-            }}
-            type="button"
-            onClick={fillDemo}
-          >
-            Демо аккаунтты толтыру
-          </button>
-        )}
 
         <p
           className="small"

@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSkillback } from "@/components/AppShell";
-import { mentors } from "@/lib/data";
 import { proposeExchange } from "@/lib/store";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
+
+type MentorOption = {
+  id: string;
+  name: string;
+  city: string;
+};
 
 export default function ExchangesPage() {
   const state = useSkillback();
+  const [mentorsList, setMentorsList] = useState<MentorOption[]>([]);
   const [selectedMentor, setSelectedMentor] = useState("");
   const [message, setMessage] = useState("");
   const [offer, setOffer] = useState("");
@@ -15,6 +22,57 @@ export default function ExchangesPage() {
   const [busy, setBusy] = useState(false);
   const [success, setSuccess] = useState("");
   const [error, setError] = useState("");
+
+  useEffect(() => {
+    const supabase = createBrowserSupabase();
+    if (!supabase) return;
+    const client = supabase;
+
+    async function loadProfiles() {
+      try {
+        const { data: authData } = await client.auth.getUser();
+        const myId = authData?.user?.id ?? state?.user?.id;
+
+        const { data, error: queryError } = await client
+          .from("profiles")
+          .select("*");
+
+        if (queryError) {
+          console.error(
+            "Қате / Ошибка при загрузке profiles:",
+            queryError.message || queryError.code || queryError
+          );
+          return;
+        }
+
+        if (data) {
+          // Исключаем текущего пользователя, если есть другие пользователи
+          const filtered = myId && data.length > 1
+            ? data.filter((p) => p.id !== myId)
+            : data;
+
+          setMentorsList(
+            filtered.map((p) => {
+              const name =
+                p.full_name?.trim() ||
+                p.username?.trim() ||
+                p.email?.split("@")[0] ||
+                `Пайдаланушы #${p.id.slice(0, 5)}`;
+              return {
+                id: p.id,
+                name,
+                city: p.city || "",
+              };
+            })
+          );
+        }
+      } catch (err) {
+        console.error("Қате / Ошибка loadProfiles:", err);
+      }
+    }
+
+    loadProfiles();
+  }, [state?.user?.id]);
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -25,10 +83,10 @@ export default function ExchangesPage() {
     setBusy(true);
     setError("");
     try {
-      const mentor = mentors.find((m) => m.slug === selectedMentor);
+      const mentor = mentorsList.find((m) => m.id === selectedMentor);
       proposeExchange({
         mentorSlug: selectedMentor,
-        mentorName: mentor?.name ?? selectedMentor,
+        mentorName: mentor?.name ?? "Тәлімгер",
         message: message.trim(),
         offer: offer.trim(),
         want: want.trim(),
@@ -103,11 +161,13 @@ export default function ExchangesPage() {
                 }}
               >
                 <option value="" style={{ background: "#1a1a2e" }}>
-                  — Тәлімгерді таңда —
+                  {mentorsList.length === 0
+                    ? "— Басқа тіркелген пайдаланушылар жоқ —"
+                    : "— Тәлімгерді таңда —"}
                 </option>
-                {mentors.map((m) => (
-                  <option key={m.slug} value={m.slug} style={{ background: "#1a1a2e" }}>
-                    {m.name} ({m.teachTags.join(", ")})
+                {mentorsList.map((m) => (
+                  <option key={m.id} value={m.id} style={{ background: "#1a1a2e" }}>
+                    {m.name} {m.city ? `(${m.city})` : ""}
                   </option>
                 ))}
               </select>
@@ -118,7 +178,7 @@ export default function ExchangesPage() {
               <input
                 value={offer}
                 onChange={(e) => setOffer(e.target.value)}
-                placeholder="мысалы: Excel, Аналитика"
+                placeholder="мысалы: Бағдарламалау, Тілдер, Музыка"
                 required
               />
             </label>
@@ -128,7 +188,7 @@ export default function ExchangesPage() {
               <input
                 value={want}
                 onChange={(e) => setWant(e.target.value)}
-                placeholder="мысалы: Figma, UI-дизайн"
+                placeholder="мысалы: Дизайн, Бизнес, Аспаздық"
                 required
               />
             </label>
@@ -138,7 +198,7 @@ export default function ExchangesPage() {
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                placeholder="Сәлем! Мен Excel-ді жақсы білемін, орнына Figma-ны үйренгім келеді..."
+                placeholder="Сәлем! Білім алмасуға ұсынысыңызды жазыңыз..."
                 rows={4}
                 required
                 style={{
@@ -197,7 +257,7 @@ export default function ExchangesPage() {
                 boxShadow: "0 4px 20px rgba(99,102,241,0.3)",
                 opacity: busy ? 0.7 : 1,
               }}
-              disabled={busy}
+              disabled={busy || mentorsList.length === 0}
             >
               {busy ? "Жіберілуде..." : "Алмасуды ұсыну →"}
             </button>

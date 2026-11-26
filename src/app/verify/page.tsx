@@ -65,7 +65,7 @@ export default function VerifyPage() {
     const interval = setInterval(async () => {
       try {
         const res = await fetch(
-          `/api/bot-check?code=${code}&userId=${state?.user?.id ?? "demo"}`
+          `/api/bot-check?code=${code}&userId=${state?.user?.id ?? ""}`
         );
         const data = await res.json();
         if (data.verified) {

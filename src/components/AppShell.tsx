@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { logout, readState, subscribe, type SkillState } from "@/lib/store";
-import { supabaseConfigured } from "@/lib/supabase/browser";
+import { logout, readState, setRemoteUser, subscribe, type SkillState } from "@/lib/store";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 const links = [
   { href: "/app", label: "Шолу", icon: "🏠" },
@@ -56,6 +56,50 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    const supabase = createBrowserSupabase();
+    if (!supabase) return;
+
+    supabase.auth.getUser().then(async ({ data }) => {
+      if (data.user) {
+        const u = data.user;
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("credits, city, full_name")
+          .eq("id", u.id)
+          .maybeSingle();
+
+        const fullName = profile?.full_name ?? u.user_metadata?.full_name ?? u.email?.split("@")[0] ?? "Пайдаланушы";
+        const userInitials = u.user_metadata?.initials ?? fullName.slice(0, 2).toUpperCase();
+        setRemoteUser({
+          id: u.id,
+          email: u.email ?? "",
+          name: fullName,
+          initials: userInitials,
+          city: profile?.city ?? u.user_metadata?.city ?? "",
+          credits: profile?.credits ?? 0,
+          teaches: u.user_metadata?.teaches ?? [],
+          learns: u.user_metadata?.learns ?? [],
+          remote: true,
+        });
+      } else {
+        logout();
+      }
+    });
+
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_OUT" || !session) {
+        logout();
+      }
+    });
+
+    return () => {
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  useEffect(() => {
     if (state && !state.user) router.replace("/login");
   }, [state, router]);
 
@@ -85,6 +129,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   const user = state.user;
+
+  async function handleLogout() {
+    logout();
+    const supabase = createBrowserSupabase();
+    if (supabase) {
+      await supabase.auth.signOut();
+    }
+    await fetch("/api/auth/logout", { method: "POST" }).catch(() => {});
+    router.push("/");
+  }
 
   return (
     <>
@@ -138,8 +192,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className="small"
                   style={{ margin: "4px 0 12px", color: "rgba(255,255,255,0.4)" }}
                 >
-                  {user.city} ·{" "}
-                  {supabaseConfigured() && user.remote ? "Supabase" : "демо"}
+                  {user.city ? `${user.city} · Supabase` : "Supabase"}
                 </p>
                 <Link
                   href="/verify"
@@ -162,10 +215,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className="btn btn-ghost btn-sm"
                   type="button"
                   style={{ width: "100%" }}
-                  onClick={() => {
-                    logout();
-                    router.push("/");
-                  }}
+                  onClick={handleLogout}
                 >
                   Шығу
                 </button>

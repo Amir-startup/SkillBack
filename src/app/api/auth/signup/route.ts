@@ -23,11 +23,19 @@ export async function POST(request: Request) {
   }
 
   if (!supabaseConfigured()) {
-    return NextResponse.json({ ok: true, mode: "local" });
+    return NextResponse.json(
+      { ok: false, error: "Supabase байланысы бапталмаған. .env файлын тексеріңіз." },
+      { status: 500 }
+    );
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return NextResponse.json({ ok: true, mode: "local" });
+  if (!supabase) {
+    return NextResponse.json(
+      { ok: false, error: "Серверлік Supabase клиентін жасау мүмкін болмады." },
+      { status: 500 }
+    );
+  }
 
   const { data, error } = await supabase.auth.signUp({
     email,
@@ -36,8 +44,8 @@ export async function POST(request: Request) {
       data: {
         full_name: name,
         initials: initials(name),
-        teaches: ["Excel", "Аналитика"],
-        learns: ["Figma", "UI-дизайн"],
+        teaches: [],
+        learns: [],
       },
     },
   });
@@ -48,8 +56,18 @@ export async function POST(request: Request) {
 
   return NextResponse.json({
     ok: true,
-    mode: "remote",
     needsEmail: !data.session,
-    user: data.user ? { id: data.user.id, email: data.user.email } : null,
+    user: data.user
+      ? {
+          id: data.user.id,
+          email: data.user.email,
+          name,
+          initials: initials(name),
+          city: "",
+          credits: 0,
+          teaches: [],
+          learns: [],
+        }
+      : null,
   });
 }

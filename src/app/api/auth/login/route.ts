@@ -18,31 +18,52 @@ export async function POST(request: Request) {
   }
 
   if (!supabaseConfigured()) {
-    return NextResponse.json({ ok: true, mode: "local" });
+    return NextResponse.json(
+      { ok: false, error: "Supabase байланысы бапталмаған. .env файлын тексеріңіз." },
+      { status: 500 }
+    );
   }
 
   const supabase = await createServerSupabase();
-  if (!supabase) return NextResponse.json({ ok: true, mode: "local" });
+  if (!supabase) {
+    return NextResponse.json(
+      { ok: false, error: "Серверлік Supabase клиентін жасау мүмкін болмады." },
+      { status: 500 }
+    );
+  }
 
   const { data, error } = await supabase.auth.signInWithPassword({ email, password });
 
   if (error) {
     return NextResponse.json(
-      { ok: false, error: "Пошта немесе құпия сөз қате." },
+      { ok: false, error: error.message || "Пошта немесе құпия сөз қате." },
       { status: 401 }
     );
   }
 
   const user = data.user;
+  let profile = null;
+  if (user) {
+    const { data: p } = await supabase
+      .from("profiles")
+      .select("credits, city, full_name")
+      .eq("id", user.id)
+      .maybeSingle();
+    profile = p;
+  }
+
   return NextResponse.json({
     ok: true,
-    mode: "remote",
     user: user
       ? {
           id: user.id,
           email: user.email,
-          name: user.user_metadata?.full_name ?? email.split("@")[0],
+          name: profile?.full_name ?? user.user_metadata?.full_name ?? email.split("@")[0],
           initials: user.user_metadata?.initials ?? email[0].toUpperCase(),
+          city: profile?.city ?? user.user_metadata?.city ?? "",
+          credits: profile?.credits ?? 0,
+          teaches: user.user_metadata?.teaches ?? [],
+          learns: user.user_metadata?.learns ?? [],
         }
       : null,
   });

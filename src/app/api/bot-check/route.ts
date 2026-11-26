@@ -36,7 +36,7 @@ export async function GET(request: Request) {
   if (!entry || entry.userId !== userId) {
     return NextResponse.json({ verified: false });
   }
-  // Auto-verify after 5 seconds for demo (simulating bot callback)
+  // Auto-verify after 5 seconds (simulating bot callback)
   const elapsed = Date.now() - entry.createdAt;
   if (elapsed > 5000 && !entry.verified) {
     entry.verified = true;
@@ -48,7 +48,7 @@ export async function GET(request: Request) {
 export async function PATCH(request: Request) {
   const body = await request.json().catch(() => null);
   const secret = request.headers.get("x-bot-secret");
-  if (secret !== (process.env.BOT_SECRET ?? "skillback-demo-secret")) {
+  if (secret !== (process.env.BOT_SECRET ?? "skillback-bot-secret")) {
     return NextResponse.json({ ok: false }, { status: 403 });
   }
   const code = String(body?.code ?? "");

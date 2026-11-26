@@ -1,23 +1,60 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSkillback } from "@/components/AppShell";
-import { mentors } from "@/lib/data";
 import { sendMessage } from "@/lib/store";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
+
+type Contact = {
+  id: string;
+  name: string;
+  initials: string;
+  city: string;
+};
 
 export default function MessagesPage() {
   const state = useSkillback();
-  const [activeMentor, setActiveMentor] = useState(mentors[0].slug);
+  const [contacts, setContacts] = useState<Contact[]>([]);
+  const [activeMentor, setActiveMentor] = useState("");
   const [text, setText] = useState("");
+
+  useEffect(() => {
+    const supabase = createBrowserSupabase();
+    if (!supabase || !state?.user?.id) return;
+
+    supabase
+      .from("profiles")
+      .select("id, full_name, city")
+      .neq("id", state.user.id)
+      .then(({ data }) => {
+        if (data && data.length > 0) {
+          const mapped = data.map((p) => {
+            const name = p.full_name || "Пайдаланушы";
+            const parts = name.trim().split(/\s+/).filter(Boolean);
+            const initials = ((parts[0]?.[0] ?? "S") + (parts[1]?.[0] ?? "")).toUpperCase();
+            return {
+              id: p.id,
+              name,
+              initials,
+              city: p.city || "",
+            };
+          });
+          setContacts(mapped);
+          if (!activeMentor && mapped[0]) {
+            setActiveMentor(mapped[0].id);
+          }
+        }
+      });
+  }, [state?.user?.id, activeMentor]);
 
   const messages = (state?.messages ?? []).filter(
     (m) => m.mentorSlug === activeMentor
   );
-  const mentor = mentors.find((m) => m.slug === activeMentor);
+  const activeContact = contacts.find((m) => m.id === activeMentor);
 
   function send(e: React.FormEvent) {
     e.preventDefault();
-    if (!text.trim()) return;
+    if (!text.trim() || !activeMentor) return;
     sendMessage(activeMentor, text.trim());
     setText("");
   }
@@ -52,14 +89,15 @@ export default function MessagesPage() {
             Сөйлесулер
           </h3>
           <div className="list">
-            {mentors.map((m) => {
-              const unread = (state?.messages ?? []).filter(
-                (msg) => msg.mentorSlug === m.slug && msg.from === "them"
-              ).length;
-              return (
+            {contacts.length === 0 ? (
+              <p style={{ margin: 0, fontSize: 13, color: "rgba(255,255,255,0.35)", padding: "12px 6px" }}>
+                Әзірге байланыстар жоқ
+              </p>
+            ) : (
+              contacts.map((m) => (
                 <button
-                  key={m.slug}
-                  onClick={() => setActiveMentor(m.slug)}
+                  key={m.id}
+                  onClick={() => setActiveMentor(m.id)}
                   style={{
                     width: "100%",
                     display: "flex",
@@ -69,7 +107,7 @@ export default function MessagesPage() {
                     borderRadius: 14,
                     border: "none",
                     background:
-                      activeMentor === m.slug
+                      activeMentor === m.id
                         ? "rgba(99,102,241,0.15)"
                         : "transparent",
                     cursor: "pointer",
@@ -83,8 +121,8 @@ export default function MessagesPage() {
                       width: 40,
                       height: 40,
                       borderRadius: 12,
-                      background: m.tone,
-                      color: "#12142b",
+                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      color: "white",
                       fontWeight: 800,
                       fontSize: 13,
                       flexShrink: 0,
@@ -112,12 +150,12 @@ export default function MessagesPage() {
                         textOverflow: "ellipsis",
                       }}
                     >
-                      {m.teachTags.join(", ")}
+                      {m.city || "Қала көрсетілмеген"}
                     </p>
                   </div>
                 </button>
-              );
-            })}
+              ))
+            )}
           </div>
         </div>
 
@@ -144,8 +182,8 @@ export default function MessagesPage() {
             <div
               className="avatar"
               style={{
-                background: mentor?.tone ?? "#d9e7ff",
-                color: "#12142b",
+                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                color: "white",
                 fontWeight: 800,
                 width: 40,
                 height: 40,
@@ -153,14 +191,14 @@ export default function MessagesPage() {
                 fontSize: 13,
               }}
             >
-              {mentor?.initials}
+              {activeContact?.initials ?? "💬"}
             </div>
             <div>
               <strong style={{ color: "white", fontSize: 15 }}>
-                {mentor?.name}
+                {activeContact?.name ?? "Чат"}
               </strong>
               <p style={{ margin: 0, fontSize: 12, color: "rgba(255,255,255,0.35)" }}>
-                {mentor?.role} · {mentor?.city}
+                {activeContact?.city || ""}
               </p>
             </div>
           </div>
@@ -180,9 +218,10 @@ export default function MessagesPage() {
                   color: "rgba(255,255,255,0.2)",
                   fontSize: 14,
                   textAlign: "center",
+                  minHeight: 200,
                 }}
               >
-                Хабарлама жоқ. Алмасуды ұсыну үшін жіберіңіз!
+                Хабарлама жоқ. Алмасу ұсынып, сөйлесуді бастаңыз!
               </div>
             ) : (
               messages.map((msg) => (
@@ -211,9 +250,10 @@ export default function MessagesPage() {
                 outline: "none",
                 display: "block",
               }}
-              placeholder="Хабарлама жазыңыз..."
+              placeholder={contacts.length === 0 ? "Сөйлесуге тәлімгер жоқ..." : "Хабарлама жазыңыз..."}
               value={text}
               onChange={(e) => setText(e.target.value)}
+              disabled={contacts.length === 0}
             />
             <button
               className="btn"
@@ -224,7 +264,7 @@ export default function MessagesPage() {
                 flexShrink: 0,
               }}
               type="submit"
-              disabled={!text.trim()}
+              disabled={!text.trim() || contacts.length === 0}
             >
               →
             </button>

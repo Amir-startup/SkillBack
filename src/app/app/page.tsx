@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { useSkillback } from "@/components/AppShell";
-import { mentors, sessions } from "@/lib/data";
-import { seatsLeft } from "@/lib/store";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
 
 function StatCard({ value, label, icon }: { value: string; label: string; icon: string }) {
   return (
@@ -15,9 +15,75 @@ function StatCard({ value, label, icon }: { value: string; label: string; icon: 
   );
 }
 
+type ProfileItem = {
+  id: string;
+  full_name: string | null;
+  city: string | null;
+  credits: number | null;
+  rating: number | null;
+  initials?: string;
+};
+
+type SessionItem = {
+  id: string;
+  title: string;
+  cost_credits: number;
+  scheduled_at: string;
+  duration_min: number;
+  host_id: string;
+};
+
 export default function AppHome() {
   const state = useSkillback();
   const user = state?.user;
+  const [mentorsList, setMentorsList] = useState<ProfileItem[]>([]);
+  const [sessionsList, setSessionsList] = useState<SessionItem[]>([]);
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    const supabase = createBrowserSupabase();
+    if (!supabase || !user?.id) {
+      setLoaded(true);
+      return;
+    }
+
+    Promise.all([
+      supabase
+        .from("profiles")
+        .select("*")
+        .limit(6),
+      supabase
+        .from("group_sessions")
+        .select("*")
+        .order("scheduled_at", { ascending: true })
+        .limit(5),
+    ])
+      .then(([pRes, sRes]) => {
+        if (pRes.data) {
+          const filtered = user.id && pRes.data.length > 1
+            ? pRes.data.filter((p) => p.id !== user.id)
+            : pRes.data;
+
+          setMentorsList(
+            filtered.map((p) => {
+              const name =
+                p.full_name?.trim() ||
+                p.username?.trim() ||
+                p.email?.split("@")[0] ||
+                `Пайдаланушы #${p.id.slice(0, 5)}`;
+              const parts = name.trim().split(/\s+/).filter(Boolean);
+              const initials = ((parts[0]?.[0] ?? "S") + (parts[1]?.[0] ?? "")).toUpperCase();
+              return { ...p, full_name: name, initials };
+            })
+          );
+        }
+        if (sRes.data) {
+          setSessionsList(sRes.data);
+        }
+      })
+      .catch((err) => console.error("AppHome load error:", err))
+      .finally(() => setLoaded(true));
+  }, [user?.id]);
 
   if (!user) return null;
 
@@ -107,7 +173,7 @@ export default function AppHome() {
         <StatCard value={`${user.credits}`} label="Кредит" icon="💎" />
         <StatCard value={`${state?.exchanges.length ?? 0}`} label="Алмасу" icon="🔄" />
         <StatCard value="0" label="Аяқталған сабақ" icon="✅" />
-        <StatCard value="4.9★" label="Рейтинг" icon="⭐" />
+        <StatCard value="—" label="Рейтинг" icon="⭐" />
       </div>
 
       {/* Two-col layout */}
@@ -125,89 +191,88 @@ export default function AppHome() {
           >
             Сізге ұсынылады
           </h2>
-          <div className="list">
-            {mentors.slice(0, 3).map((mentor) => (
-              <div
-                key={mentor.slug}
-                className="card"
-                style={{
-                  display: "flex",
-                  gap: 14,
-                  alignItems: "center",
-                  padding: "16px 20px",
-                }}
-              >
+          {mentorsList.length === 0 ? (
+            <div
+              className="card"
+              style={{
+                padding: "36px 20px",
+                textAlign: "center",
+                color: "rgba(255,255,255,0.4)",
+              }}
+            >
+              <div style={{ fontSize: 32, marginBottom: 10 }}>👥</div>
+              <strong style={{ color: "white", display: "block", marginBottom: 6, fontSize: 15 }}>
+                Әзірге басқа тәлімгерлер тіркелмеген
+              </strong>
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5 }}>
+                Жаңа пайдаланушылар тіркелгенде, олар автоматты түрде осы тізімде көрінеді.
+              </p>
+            </div>
+          ) : (
+            <div className="list">
+              {mentorsList.map((mentor) => (
                 <div
-                  className="avatar"
+                  key={mentor.id}
+                  className="card"
                   style={{
-                    background: mentor.tone,
-                    color: "#12142b",
-                    fontWeight: 800,
-                    flexShrink: 0,
+                    display: "flex",
+                    gap: 14,
+                    alignItems: "center",
+                    padding: "16px 20px",
                   }}
                 >
-                  {mentor.initials}
-                </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
                   <div
+                    className="avatar"
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "center",
-                      gap: 8,
+                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      color: "white",
+                      fontWeight: 800,
+                      flexShrink: 0,
                     }}
                   >
-                    <strong style={{ color: "white", fontSize: 15 }}>
-                      {mentor.name}
-                    </strong>
-                    <span
+                    {mentor.initials}
+                  </div>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <div
                       style={{
-                        fontSize: 12,
-                        fontWeight: 700,
-                        color: "#818cf8",
-                        background: "rgba(99,102,241,0.15)",
-                        padding: "3px 8px",
-                        borderRadius: 999,
-                        flexShrink: 0,
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        gap: 8,
                       }}
                     >
-                      {mentor.match}% сәйкес
-                    </span>
+                      <strong style={{ color: "white", fontSize: 15 }}>
+                        {mentor.full_name || "Пайдаланушы"}
+                      </strong>
+                    </div>
+                    <p
+                      style={{
+                        margin: "4px 0 0",
+                        fontSize: 13,
+                        color: "rgba(255,255,255,0.4)",
+                      }}
+                    >
+                      {mentor.city || "Қала көрсетілмеген"}
+                    </p>
                   </div>
-                  <p
+                  <Link
+                    href="/app/exchanges"
+                    className="btn btn-sm"
                     style={{
-                      margin: "4px 0 8px",
+                      background: "rgba(99,102,241,0.15)",
+                      color: "#818cf8",
+                      border: "1px solid rgba(99,102,241,0.25)",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0,
                       fontSize: 13,
-                      color: "rgba(255,255,255,0.4)",
                     }}
                   >
-                    Үйретеді: {mentor.teachTags.join(", ")}
-                  </p>
-                  <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
-                    {mentor.learnTags.map((tag) => (
-                      <span className="tag" key={tag}>
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
+                    Ұсыну
+                  </Link>
                 </div>
-                <Link
-                  href="/app/exchanges"
-                  className="btn btn-sm"
-                  style={{
-                    background: "rgba(99,102,241,0.15)",
-                    color: "#818cf8",
-                    border: "1px solid rgba(99,102,241,0.25)",
-                    whiteSpace: "nowrap",
-                    flexShrink: 0,
-                    fontSize: 13,
-                  }}
-                >
-                  Ұсыну
-                </Link>
-              </div>
-            ))}
-          </div>
+              ))}
+            </div>
+          )}
         </div>
 
         {/* Right: upcoming sessions + my profile */}
@@ -224,43 +289,62 @@ export default function AppHome() {
             >
               Жақын сессиялар
             </h2>
-            <div className="list">
-              {sessions.map((s) => (
-                <div className="card" key={s.id} style={{ padding: "14px 18px" }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      gap: 8,
-                    }}
-                  >
-                    <div>
-                      <p
-                        style={{
-                          margin: "0 0 4px",
-                          fontSize: 12,
-                          color: "rgba(255,255,255,0.35)",
-                        }}
-                      >
-                        {s.dateLabel} · {s.time}
-                      </p>
-                      <p
-                        style={{
-                          margin: 0,
-                          fontSize: 14,
-                          fontWeight: 700,
-                          color: "white",
-                        }}
-                      >
-                        {s.title}
-                      </p>
+            {sessionsList.length === 0 ? (
+              <div
+                className="card"
+                style={{
+                  padding: "28px 18px",
+                  textAlign: "center",
+                  color: "rgba(255,255,255,0.4)",
+                }}
+              >
+                <div style={{ fontSize: 28, marginBottom: 8 }}>📅</div>
+                <strong style={{ color: "white", display: "block", marginBottom: 4, fontSize: 14 }}>
+                  Жоспарланған сессиялар әзірге жоқ
+                </strong>
+                <p style={{ margin: 0, fontSize: 12 }}>
+                  Топтық сабақтар жарияланған кезде осы жерде пайда болады.
+                </p>
+              </div>
+            ) : (
+              <div className="list">
+                {sessionsList.map((s) => (
+                  <div className="card" key={s.id} style={{ padding: "14px 18px" }}>
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                        gap: 8,
+                      }}
+                    >
+                      <div>
+                        <p
+                          style={{
+                            margin: "0 0 4px",
+                            fontSize: 12,
+                            color: "rgba(255,255,255,0.35)",
+                          }}
+                        >
+                          {s.scheduled_at ? new Date(s.scheduled_at).toLocaleDateString("kk-KZ") : "Жақында"}
+                        </p>
+                        <p
+                          style={{
+                            margin: 0,
+                            fontSize: 14,
+                            fontWeight: 700,
+                            color: "white",
+                          }}
+                        >
+                          {s.title}
+                        </p>
+                      </div>
+                      <span className="pill pill-lime">{s.cost_credits} кр</span>
                     </div>
-                    <span className="pill pill-lime">{s.cost} кр</span>
                   </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
 
           {/* Profile snapshot */}
@@ -299,7 +383,7 @@ export default function AppHome() {
                     color: "rgba(255,255,255,0.4)",
                   }}
                 >
-                  {user.city}
+                  {user.city || "Қала көрсетілмеген"}
                 </p>
               </div>
             </div>
@@ -308,14 +392,14 @@ export default function AppHome() {
               style={{ color: "rgba(255,255,255,0.5)", marginBottom: 6 }}
             >
               <b style={{ color: "rgba(255,255,255,0.8)" }}>Үйретеді:</b>{" "}
-              {user.teaches.join(", ")}
+              {user.teaches.length > 0 ? user.teaches.join(", ") : "—"}
             </p>
             <p
               className="small"
               style={{ color: "rgba(255,255,255,0.5)" }}
             >
               <b style={{ color: "rgba(255,255,255,0.8)" }}>Үйренгісі:</b>{" "}
-              {user.learns.join(", ")}
+              {user.learns.length > 0 ? user.learns.join(", ") : "—"}
             </p>
           </div>
         </div>

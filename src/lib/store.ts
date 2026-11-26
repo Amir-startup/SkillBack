@@ -1,3 +1,5 @@
+import { syncBooking, syncExchange, syncMessage } from "@/lib/remote";
+
 export type PublicUser = {
   id: string;
   email: string;
@@ -30,64 +32,24 @@ export type ChatMessage = {
   createdAt: string;
 };
 
-type StoredUser = PublicUser & { passwordHash: string };
-
 export type SkillState = {
   user: PublicUser | null;
-  users: StoredUser[];
   exchanges: Exchange[];
   messages: ChatMessage[];
   bookings: string[];
   seats: Record<string, number>;
 };
 
-const KEY = "skillback-state-v1";
-
-function hash(value: string) {
-  let h = 5381;
-  for (const char of value) h = ((h << 5) + h) ^ char.charCodeAt(0);
-  return (h >>> 0).toString(16);
-}
-
-export const demoPassword = "skillback";
-
-function demoUser(): StoredUser {
-  return {
-    id: "local-timur",
-    email: "timur@skillback.kz",
-    name: "Тимур Нұрлан",
-    initials: "ТН",
-    city: "Алматы",
-    credits: 12,
-    teaches: ["Excel", "Аналитика"],
-    learns: ["Figma", "UI-дизайн"],
-    remote: false,
-    passwordHash: hash(demoPassword),
-  };
-}
+const KEY = "skillback-state-v2";
 
 function seed(): SkillState {
   return {
     user: null,
-    users: [demoUser()],
     exchanges: [],
-    messages: [
-      {
-        id: "seed-aliya",
-        mentorSlug: "aliya",
-        from: "me",
-        body: "Сәлем! Auto Layout-ты түсінгім келеді, орнына Excel-дегі жиынтық кестелерді көрсете аламын.",
-        createdAt: new Date().toISOString(),
-      },
-    ],
+    messages: [],
     bookings: [],
     seats: {},
   };
-}
-
-function strip(user: StoredUser): PublicUser {
-  const { passwordHash: _password, ...publicUser } = user;
-  return publicUser;
 }
 
 let state: SkillState = seed();
@@ -104,14 +66,32 @@ export function readState() {
   if (typeof window === "undefined") return seed();
   if (!hydrated) {
     hydrated = true;
+    try {
+      localStorage.removeItem("skillback-state-v1");
+    } catch {
+      // ignore
+    }
     const raw = localStorage.getItem(KEY);
     if (raw) {
       try {
-        const parsed = JSON.parse(raw) as SkillState;
-        if (!parsed.users?.some((user) => user.email === "timur@skillback.kz")) {
-          parsed.users = [demoUser(), ...(parsed.users ?? [])];
-        }
-        state = { ...seed(), ...parsed, users: parsed.users };
+        const parsed = JSON.parse(raw) as Partial<SkillState>;
+        const cleanMessages = (parsed.messages ?? []).filter(
+          (m) => m.id !== "seed-aliya" && !m.id.startsWith("seed-")
+        );
+        const cleanUser =
+          parsed.user && parsed.user.email !== "timur@skillback.kz" && !parsed.user.id.startsWith("local-")
+            ? parsed.user
+            : null;
+
+        state = {
+          ...seed(),
+          ...parsed,
+          user: cleanUser,
+          exchanges: parsed.exchanges ?? [],
+          messages: cleanMessages,
+          bookings: parsed.bookings ?? [],
+          seats: parsed.seats ?? {},
+        };
       } catch {
         state = seed();
       }
@@ -129,52 +109,9 @@ export function subscribe(listener: () => void) {
   };
 }
 
-function initialsFrom(name: string) {
-  const parts = name.trim().split(/\s+/).filter(Boolean);
-  return ((parts[0]?.[0] ?? "S") + (parts[1]?.[0] ?? "")).toLocaleUpperCase("kk");
-}
-
-export function signupLocal(input: { name: string; email: string; password: string }) {
-  const current = readState();
-  const email = input.email.trim().toLowerCase();
-  if (current.users.some((user) => user.email === email)) {
-    throw new Error("Бұл пошта бұрын тіркелген. Кіріп көріңіз.");
-  }
-  const stored: StoredUser = {
-    id: `local-${crypto.randomUUID()}`,
-    email,
-    name: input.name.trim(),
-    initials: initialsFrom(input.name),
-    city: "Алматы",
-    credits: 12,
-    teaches: ["Excel", "Аналитика"],
-    learns: ["Figma", "UI-дизайн"],
-    remote: false,
-    passwordHash: hash(input.password),
-  };
-  state = { ...current, users: [...current.users, stored], user: strip(stored) };
-  persist();
-  return state.user;
-}
-
-export function loginLocal(email: string, password: string) {
-  const current = readState();
-  const stored = current.users.find((user) => user.email === email.trim().toLowerCase());
-  if (!stored || stored.passwordHash !== hash(password)) {
-    throw new Error("Пошта немесе құпия сөз қате.");
-  }
-  state = { ...current, user: strip(stored) };
-  persist();
-  return state.user;
-}
-
 export function setRemoteUser(user: PublicUser) {
   const current = readState();
-  const stored: StoredUser = { ...user, remote: true, passwordHash: "" };
-  const users = current.users.some((item) => item.email === user.email)
-    ? current.users.map((item) => (item.email === user.email ? stored : item))
-    : [...current.users, stored];
-  state = { ...current, users, user: strip(stored) };
+  state = { ...current, user: { ...user, remote: true } };
   persist();
 }
 
@@ -185,11 +122,9 @@ export function logout() {
 
 function touchUser(credits: number) {
   if (!state.user) return;
-  const email = state.user.email;
   state = {
     ...state,
     user: { ...state.user, credits },
-    users: state.users.map((user) => (user.email === email ? { ...user, credits } : user)),
   };
 }
 
@@ -215,6 +150,16 @@ export function proposeExchange(input: Omit<Exchange, "id" | "status" | "created
     messages: [...current.messages, message],
   };
   persist();
+
+  syncExchange({
+    mentor_slug: input.mentorSlug,
+    mentor_name: input.mentorName,
+    message: input.message,
+    offer_skill: input.offer,
+    want_skill: input.want,
+    credit_cost: input.creditCost,
+  }).catch(() => {});
+
   return exchange;
 }
 
@@ -232,6 +177,8 @@ export function bookSession(sessionId: string, cost: number, fallbackSeats: numb
   };
   touchUser(current.user.credits - cost);
   persist();
+
+  syncBooking(sessionId, cost).catch(() => {});
 }
 
 export function sendMessage(mentorSlug: string, body: string) {
@@ -246,6 +193,9 @@ export function sendMessage(mentorSlug: string, body: string) {
   };
   state = { ...current, messages: [...current.messages, message] };
   persist();
+
+  syncMessage(mentorSlug, body.trim()).catch(() => {});
+
   return message;
 }
 

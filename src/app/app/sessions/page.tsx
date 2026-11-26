@@ -1,15 +1,37 @@
 "use client";
 
-import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSkillback } from "@/components/AppShell";
-import { sessions } from "@/lib/data";
 import { bookSession, seatsLeft } from "@/lib/store";
+import { createBrowserSupabase } from "@/lib/supabase/browser";
+
+type SessionRecord = {
+  id: string;
+  title: string;
+  cost_credits: number;
+  duration_min: number;
+  max_seats: number;
+  scheduled_at: string;
+};
 
 export default function SessionsPage() {
   const state = useSkillback();
+  const [sessionsList, setSessionsList] = useState<SessionRecord[]>([]);
   const [busy, setBusy] = useState<string | null>(null);
   const [messages, setMessages] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    const supabase = createBrowserSupabase();
+    if (!supabase) return;
+
+    supabase
+      .from("group_sessions")
+      .select("id, title, cost_credits, duration_min, max_seats, scheduled_at")
+      .order("scheduled_at", { ascending: true })
+      .then(({ data }) => {
+        if (data) setSessionsList(data);
+      });
+  }, []);
 
   function book(sessionId: string, cost: number, fallbackSeats: number) {
     setBusy(sessionId);
@@ -74,110 +96,126 @@ export default function SessionsPage() {
         </p>
       </div>
 
-      <div className="list">
-        {sessions.map((session) => {
-          const left = seatsLeft(session.id, session.seats);
-          const isBooked = booked.includes(session.id);
-          const msg = messages[session.id];
+      {sessionsList.length === 0 ? (
+        <div
+          className="card"
+          style={{
+            textAlign: "center",
+            padding: "48px 20px",
+            color: "rgba(255,255,255,0.4)",
+          }}
+        >
+          <div style={{ fontSize: 40, marginBottom: 12 }}>📅</div>
+          <h3 style={{ color: "white", margin: "0 0 6px" }}>
+            Жоспарланған сессиялар әзірге жоқ
+          </h3>
+          <p style={{ margin: 0, fontSize: 14 }}>
+            Жаңа топтық сабақтар жарияланған кезде осы жерден жазыла аласыз.
+          </p>
+        </div>
+      ) : (
+        <div className="list">
+          {sessionsList.map((session) => {
+            const seatsTotal = session.max_seats ?? 10;
+            const left = seatsLeft(session.id, seatsTotal);
+            const isBooked = booked.includes(session.id);
+            const msg = messages[session.id];
 
-          return (
-            <div className="card" key={session.id}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "flex-start",
-                  gap: 16,
-                  flexWrap: "wrap",
-                }}
-              >
-                <div style={{ flex: 1, minWidth: 200 }}>
-                  <p
-                    style={{
-                      margin: "0 0 6px",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      color: "rgba(255,255,255,0.35)",
-                      letterSpacing: "0.05em",
-                    }}
-                  >
-                    {session.dateLabel} · {session.time} · {session.duration} мин
-                  </p>
-                  <h3
-                    style={{
-                      margin: "0 0 6px",
-                      fontSize: 18,
-                      fontWeight: 700,
-                      color: "white",
-                      letterSpacing: "-0.02em",
-                    }}
-                  >
-                    {session.title}
-                  </h3>
-                  <p style={{ margin: 0, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
-                    Жүргізуші:{" "}
-                    <strong style={{ color: "rgba(255,255,255,0.7)" }}>
-                      {session.host}
-                    </strong>{" "}
-                    ·{" "}
-                    <span
-                      style={{
-                        color: left <= 2 ? "#fca5a5" : "rgba(255,255,255,0.4)",
-                      }}
-                    >
-                      {left} орын қалды
-                    </span>
-                  </p>
-                </div>
-
-                <div style={{ textAlign: "right", flexShrink: 0 }}>
-                  <div className="pill pill-lime" style={{ marginBottom: 10 }}>
-                    {session.cost} кредит
-                  </div>
-
-                  {msg ? (
+            return (
+              <div className="card" key={session.id}>
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "flex-start",
+                    gap: 16,
+                    flexWrap: "wrap",
+                  }}
+                >
+                  <div style={{ flex: 1, minWidth: 200 }}>
                     <p
                       style={{
-                        margin: 0,
-                        fontSize: 13,
+                        margin: "0 0 6px",
+                        fontSize: 12,
                         fontWeight: 700,
-                        color: msg.startsWith("✓")
-                          ? "#86efac"
-                          : "#fca5a5",
+                        color: "rgba(255,255,255,0.35)",
+                        letterSpacing: "0.05em",
                       }}
                     >
-                      {msg}
+                      {session.scheduled_at
+                        ? new Date(session.scheduled_at).toLocaleDateString("kk-KZ")
+                        : "Жақында"}{" "}
+                      · {session.duration_min ?? 60} мин
                     </p>
-                  ) : isBooked ? (
-                    <span
+                    <h3
                       style={{
-                        fontSize: 13,
+                        margin: "0 0 6px",
+                        fontSize: 18,
                         fontWeight: 700,
-                        color: "#86efac",
-                      }}
-                    >
-                      ✓ Жазылдыңыз
-                    </span>
-                  ) : (
-                    <button
-                      className="btn btn-sm"
-                      style={{
-                        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
                         color: "white",
-                        opacity: busy === session.id ? 0.7 : 1,
+                        letterSpacing: "-0.02em",
                       }}
-                      disabled={busy === session.id || left === 0}
-                      onClick={() => book(session.id, session.cost, session.seats)}
                     >
-                      {busy === session.id ? "..." : "Жазылу"}
-                    </button>
-                  )}
+                      {session.title}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
+                      <span
+                        style={{
+                          color: left <= 2 ? "#fca5a5" : "rgba(255,255,255,0.4)",
+                        }}
+                      >
+                        {left} орын қалды
+                      </span>
+                    </p>
+                  </div>
+
+                  <div style={{ textAlign: "right", flexShrink: 0 }}>
+                    <div className="pill pill-lime" style={{ marginBottom: 10 }}>
+                      {session.cost_credits ?? 1} кредит
+                    </div>
+
+                    {msg ? (
+                      <p
+                        style={{
+                          margin: 0,
+                          fontSize: 13,
+                          fontWeight: 700,
+                          color: msg.startsWith("✓") ? "#86efac" : "#fca5a5",
+                        }}
+                      >
+                        {msg}
+                      </p>
+                    ) : isBooked ? (
+                      <span
+                        style={{
+                          fontSize: 13,
+                          fontWeight: 700,
+                          color: "#86efac",
+                        }}
+                      >
+                        ✓ Жазылдыңыз
+                      </span>
+                    ) : (
+                      <button
+                        className="btn btn-sm"
+                        style={{
+                          background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                          color: "white",
+                          opacity: busy === session.id ? 0.7 : 1,
+                        }}
+                        disabled={busy === session.id || left === 0}
+                        onClick={() => book(session.id, session.cost_credits ?? 1, seatsTotal)}
+                      >
+                        {busy === session.id ? "..." : "Жазылу"}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          );
-        })}
-      </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
