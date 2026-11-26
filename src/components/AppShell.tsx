@@ -11,6 +11,7 @@ const links = [
   { href: "/app/exchanges", label: "Алмасуларым", icon: "🔄" },
   { href: "/app/sessions", label: "Сессиялар", icon: "📅" },
   { href: "/app/messages", label: "Хабарламалар", icon: "💬" },
+  { href: "/app/profile", label: "Профиль", icon: "👤" },
 ];
 
 function Mark() {
@@ -141,7 +142,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", background: "#0d0d1a", color: "#f0f0ff", width: "100%" }}>
       <header className="app-nav">
         <div className="inner">
           <Link href="/app" className="logo">
@@ -175,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   position: "absolute",
                   right: 0,
                   top: 48,
-                  width: 220,
+                  width: 230,
                   background: "rgba(13,13,26,0.95)",
                   border: "1px solid rgba(255,255,255,0.1)",
                   borderRadius: 16,
@@ -185,17 +186,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   zIndex: 100,
                 }}
               >
-                <strong style={{ color: "white", fontSize: 15 }}>
-                  {user.name}
-                </strong>
-                <p
-                  className="small"
-                  style={{ margin: "4px 0 12px", color: "rgba(255,255,255,0.4)" }}
+                <Link
+                  href="/app/profile"
+                  onClick={() => setOpen(false)}
+                  style={{
+                    display: "block",
+                    textDecoration: "none",
+                    padding: "8px 10px",
+                    borderRadius: 10,
+                    marginBottom: 8,
+                    background: "rgba(255,255,255,0.04)",
+                  }}
                 >
-                  {user.city ? `${user.city} · Supabase` : "Supabase"}
-                </p>
+                  <strong style={{ color: "white", fontSize: 15, display: "block" }}>
+                    {user.name}
+                  </strong>
+                  <p
+                    className="small"
+                    style={{ margin: "2px 0 0", color: "rgba(255,255,255,0.4)" }}
+                  >
+                    {user.city ? `${user.city} · Supabase` : "Supabase"}
+                  </p>
+                </Link>
+
+                <Link
+                  href="/app/profile"
+                  onClick={() => setOpen(false)}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "8px 10px",
+                    borderRadius: 10,
+                    color: "white",
+                    textDecoration: "none",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    background: "rgba(99,102,241,0.15)",
+                    border: "1px solid rgba(99,102,241,0.3)",
+                    marginBottom: 6,
+                  }}
+                >
+                  👤 Менің профилім
+                </Link>
+
                 <Link
                   href="/verify"
+                  onClick={() => setOpen(false)}
                   style={{
                     display: "flex",
                     alignItems: "center",
@@ -214,7 +251,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <button
                   className="btn btn-ghost btn-sm"
                   type="button"
-                  style={{ width: "100%" }}
+                  style={{ width: "100%", marginTop: 4 }}
                   onClick={handleLogout}
                 >
                   Шығу
@@ -237,6 +274,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
         ))}
       </nav>
-    </>
+    </div>
   );
 }

@@ -401,6 +401,28 @@ export default function AppHome() {
               <b style={{ color: "rgba(255,255,255,0.8)" }}>Үйренгісі:</b>{" "}
               {user.learns.length > 0 ? user.learns.join(", ") : "—"}
             </p>
+            <div style={{ marginTop: 16, paddingTop: 14, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+              <Link
+                href="/app/profile"
+                className="btn btn-sm"
+                style={{
+                  width: "100%",
+                  display: "flex",
+                  justifyContent: "center",
+                  alignItems: "center",
+                  gap: 6,
+                  background: "rgba(99,102,241,0.15)",
+                  color: "#818cf8",
+                  border: "1px solid rgba(99,102,241,0.25)",
+                  textDecoration: "none",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  padding: "10px",
+                }}
+              >
+                👤 Профильді ашу / өңдеу →
+              </Link>
+            </div>
           </div>
         </div>
       </div>
