@@ -6,27 +6,66 @@
    DESIGN TOKENS — Juno-inspired dark SaaS theme
    ============================================= */
 :root {
-  /* Legacy light tokens (kept for compatibility with existing components) */
-  --ink: #12142b;
-  --muted: #5a5f7a;
-  --line: #e1e5f0;
-  --bg: #f6f5f1;
-  --card: #ffffff;
-  --lime: #c8f169;
-  --soft: #f3f1ea;
-  --shadow: 0 24px 60px rgba(18, 20, 43, 0.08);
-  --radius: 28px;
+  /* Default: Dark Theme */
+  --app-bg: #0d0d1a;
+  --app-surface: #13132a;
+  --app-nav-bg: rgba(13, 13, 26, 0.92);
+  --app-card: rgba(255, 255, 255, 0.04);
+  --app-card-border: rgba(255, 255, 255, 0.08);
+  --app-card-hover: rgba(99, 102, 241, 0.3);
+  --app-text: #f0f0ff;
+  --app-text-muted: rgba(255, 255, 255, 0.45);
+  --app-text-heading: #ffffff;
+  --app-input-bg: rgba(255, 255, 255, 0.05);
+  --app-input-border: rgba(255, 255, 255, 0.1);
+  --app-input-focus: rgba(99, 102, 241, 0.6);
+  --app-tag-bg: rgba(255, 255, 255, 0.07);
+  --app-tag-text: rgba(255, 255, 255, 0.65);
+  --app-stat-bg: rgba(255, 255, 255, 0.05);
+  --app-stat-border: rgba(255, 255, 255, 0.08);
+  --app-dropdown-bg: rgba(13, 13, 26, 0.96);
+  --app-dropdown-border: rgba(255, 255, 255, 0.12);
 
-  /* New dark-mode palette */
-  --dark-bg: #0d0d1a;
-  --dark-surface: #13132a;
-  --dark-card: rgba(255, 255, 255, 0.05);
-  --dark-border: rgba(255, 255, 255, 0.08);
-  --dark-text: #f0f0ff;
-  --dark-muted: #8888aa;
+  --dark-bg: var(--app-bg);
+  --dark-surface: var(--app-surface);
+  --dark-card: var(--app-card);
+  --dark-border: var(--app-card-border);
+  --dark-text: var(--app-text);
+  --dark-muted: var(--app-text-muted);
   --indigo: #6366f1;
   --violet: #8b5cf6;
   --purple: #a855f7;
+  --lime: #c8f169;
+  --radius: 28px;
+}
+
+[data-theme="light"] {
+  /* Light Theme */
+  --app-bg: #f8fafc;
+  --app-surface: #ffffff;
+  --app-nav-bg: rgba(255, 255, 255, 0.94);
+  --app-card: #ffffff;
+  --app-card-border: #e2e8f0;
+  --app-card-hover: rgba(99, 102, 241, 0.4);
+  --app-text: #1e293b;
+  --app-text-muted: #64748b;
+  --app-text-heading: #0f172a;
+  --app-input-bg: #f1f5f9;
+  --app-input-border: #cbd5e1;
+  --app-input-focus: #6366f1;
+  --app-tag-bg: #e2e8f0;
+  --app-tag-text: #334155;
+  --app-stat-bg: #ffffff;
+  --app-stat-border: #e2e8f0;
+  --app-dropdown-bg: #ffffff;
+  --app-dropdown-border: #e2e8f0;
+
+  --dark-bg: var(--app-bg);
+  --dark-surface: var(--app-surface);
+  --dark-card: var(--app-card);
+  --dark-border: var(--app-card-border);
+  --dark-text: var(--app-text);
+  --dark-muted: var(--app-text-muted);
 }
 
 /* =============================================
@@ -35,17 +74,18 @@
 *, *::before, *::after { box-sizing: border-box; }
 html {
   scroll-behavior: smooth;
-  background-color: #0d0d1a;
-  color: #f0f0ff;
+  background-color: var(--app-bg);
+  color: var(--app-text);
 }
 
 body {
   margin: 0;
-  background-color: #0d0d1a;
-  color: #f0f0ff;
+  background-color: var(--app-bg);
+  color: var(--app-text);
   min-height: 100vh;
   font-family: var(--font-inter), Inter, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 a { color: inherit; }
@@ -658,3 +698,122 @@ img { max-width: 100%; height: auto; }
   .desktop-hero { display: none; }
   .cta { flex-direction: column; text-align: center; }
 }
+
+/* =============================================
+   LIGHT THEME OVERRIDES
+   ============================================= */
+[data-theme="light"] {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+[data-theme="light"] body {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+[data-theme="light"] .product {
+  background-color: var(--app-bg) !important;
+  color: var(--app-text) !important;
+}
+
+[data-theme="light"] .card {
+  background: var(--app-card) !important;
+  border-color: var(--app-card-border) !important;
+  color: var(--app-text) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .card:hover {
+  border-color: var(--app-card-hover) !important;
+}
+
+[data-theme="light"] .card h1,
+[data-theme="light"] .card h2,
+[data-theme="light"] .card h3,
+[data-theme="light"] .card strong,
+[data-theme="light"] .product h1,
+[data-theme="light"] .product h2,
+[data-theme="light"] .product h3,
+[data-theme="light"] .logo {
+  color: var(--app-text-heading) !important;
+}
+
+[data-theme="light"] .small,
+[data-theme="light"] .stat span {
+  color: var(--app-text-muted) !important;
+}
+
+[data-theme="light"] .stat {
+  background: var(--app-stat-bg) !important;
+  border-color: var(--app-stat-border) !important;
+}
+
+[data-theme="light"] .stat b {
+  color: var(--app-text-heading) !important;
+}
+
+[data-theme="light"] .field input,
+[data-theme="light"] .field textarea,
+[data-theme="light"] .field select {
+  background: var(--app-input-bg) !important;
+  border-color: var(--app-input-border) !important;
+  color: var(--app-text-heading) !important;
+}
+
+[data-theme="light"] .field input::placeholder,
+[data-theme="light"] .field textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+[data-theme="light"] .app-nav {
+  background: var(--app-nav-bg) !important;
+  border-color: var(--app-card-border) !important;
+}
+
+[data-theme="light"] .app-links a {
+  color: var(--app-text-muted) !important;
+}
+
+[data-theme="light"] .app-links a.active,
+[data-theme="light"] .app-links a:hover {
+  background: #ede9fe !important;
+  color: #4f46e5 !important;
+}
+
+[data-theme="light"] .bottom-nav {
+  background: var(--app-nav-bg) !important;
+  border-color: var(--app-card-border) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+[data-theme="light"] .bottom-nav a {
+  color: var(--app-text-muted) !important;
+}
+
+[data-theme="light"] .bottom-nav a.active {
+  color: #4f46e5 !important;
+  background: #ede9fe !important;
+}
+
+[data-theme="light"] .avatar-btn {
+  background: rgba(0, 0, 0, 0.06) !important;
+  color: #0f172a !important;
+}
+
+[data-theme="light"] .btn-ghost {
+  color: #334155 !important;
+  border-color: #cbd5e1 !important;
+}
+
+[data-theme="light"] .credit {
+  background: rgba(99, 102, 241, 0.1) !important;
+  color: #4f46e5 !important;
+  border-color: rgba(99, 102, 241, 0.25) !important;
+}
+
+[data-theme="light"] .app-main {
+  color: var(--app-text) !important;
+}
+
+

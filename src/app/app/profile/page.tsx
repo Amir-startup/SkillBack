@@ -1,18 +1,29 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSkillback } from "@/components/AppShell";
 import { setRemoteUser } from "@/lib/store";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
+import { useTheme } from "@/lib/theme";
+
+const PRESET_AVATARS = [
+  "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&auto=format&fit=crop&q=80",
+  "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&auto=format&fit=crop&q=80",
+];
 
 export default function ProfilePage() {
   const state = useSkillback();
   const user = state?.user;
+  const { theme, setTheme } = useTheme();
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [name, setName] = useState("");
   const [city, setCity] = useState("");
   const [bio, setBio] = useState("");
+  const [avatarUrl, setAvatarUrl] = useState<string>("");
   const [teaches, setTeaches] = useState<string[]>([]);
   const [learns, setLearns] = useState<string[]>([]);
   const [newTeach, setNewTeach] = useState("");
@@ -36,13 +47,16 @@ export default function ProfilePage() {
     setCredits(user.credits ?? 0);
     setTeaches(user.teaches || []);
     setLearns(user.learns || []);
+    if (user.avatar_url) {
+      setAvatarUrl(user.avatar_url);
+    }
 
     const supabase = createBrowserSupabase();
     if (!supabase || !user.id) return;
 
     supabase
       .from("profiles")
-      .select("full_name, city, bio, credits, rating, telegram_verified, lessons_taught, lessons_taken")
+      .select("full_name, city, bio, credits, rating, telegram_verified, lessons_taught, lessons_taken, avatar_url")
       .eq("id", user.id)
       .maybeSingle()
       .then(({ data }) => {
@@ -50,6 +64,7 @@ export default function ProfilePage() {
           if (data.full_name) setName(data.full_name);
           if (data.city) setCity(data.city);
           if (data.bio) setBio(data.bio);
+          if (data.avatar_url) setAvatarUrl(data.avatar_url);
           if (typeof data.credits === "number") setCredits(data.credits);
           if (typeof data.rating === "number") setRating(data.rating);
           if (typeof data.lessons_taught === "number") setLessonsTaught(data.lessons_taught);
@@ -58,6 +73,41 @@ export default function ProfilePage() {
         }
       });
   }, [user?.id]);
+
+  // Обработка загрузки фотографии сжатием в canvas
+  function handleImageUpload(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      setError("Тек сурет файлдарын жүктеуге болады (PNG, JPG, WebP).");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (readerEvent) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const size = 256;
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        // Центрированная обрезка под квадрат
+        const minSide = Math.min(img.width, img.height);
+        const startX = (img.width - minSide) / 2;
+        const startY = (img.height - minSide) / 2;
+        ctx.drawImage(img, startX, startY, minSide, minSide, 0, 0, size, size);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+        setAvatarUrl(dataUrl);
+      };
+      img.src = readerEvent.target?.result as string;
+    };
+    reader.readAsDataURL(file);
+  }
 
   function handleAddTeach(e: React.FormEvent) {
     e.preventDefault();
@@ -105,6 +155,7 @@ export default function ProfilePage() {
             full_name: trimmedName,
             city: trimmedCity,
             bio: bio.trim(),
+            avatar_url: avatarUrl,
           })
           .eq("id", user.id);
 
@@ -118,6 +169,7 @@ export default function ProfilePage() {
             full_name: trimmedName,
             initials,
             city: trimmedCity,
+            avatar_url: avatarUrl,
             teaches,
             learns,
           },
@@ -129,6 +181,7 @@ export default function ProfilePage() {
         ...user,
         name: trimmedName,
         initials,
+        avatar_url: avatarUrl,
         city: trimmedCity,
         teaches,
         learns,
@@ -187,24 +240,37 @@ export default function ProfilePage() {
               gap: 20,
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-              <div
-                style={{
-                  width: 72,
-                  height: 72,
-                  borderRadius: 20,
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                  display: "grid",
-                  placeItems: "center",
-                  fontSize: 26,
-                  fontWeight: 800,
-                  color: "white",
-                  boxShadow: "0 8px 24px rgba(99,102,241,0.35)",
-                  flexShrink: 0,
-                }}
-              >
-                {user.initials}
+            <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+              <div style={{ position: "relative" }}>
+                <div
+                  style={{
+                    width: 84,
+                    height: 84,
+                    borderRadius: 24,
+                    background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                    display: "grid",
+                    placeItems: "center",
+                    fontSize: 28,
+                    fontWeight: 800,
+                    color: "white",
+                    boxShadow: "0 8px 24px rgba(99,102,241,0.35)",
+                    overflow: "hidden",
+                    flexShrink: 0,
+                    border: "2px solid rgba(255,255,255,0.15)",
+                  }}
+                >
+                  {avatarUrl ? (
+                    <img
+                      src={avatarUrl}
+                      alt={name || user.name}
+                      style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                    />
+                  ) : (
+                    user.initials
+                  )}
+                </div>
               </div>
+
               <div>
                 <h1
                   style={{
@@ -220,13 +286,86 @@ export default function ProfilePage() {
                 <p
                   style={{
                     margin: "4px 0 0",
-                    color: "rgba(255,255,255,0.4)",
+                    color: "rgba(255,255,255,0.5)",
                     fontSize: 14,
                   }}
                 >
                   {user.email} {city ? `· ${city}` : ""}
                 </p>
-                <div style={{ display: "flex", gap: 8, marginTop: 8, alignItems: "center", flexWrap: "wrap" }}>
+
+                {/* Управление аватаркой */}
+                <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 10, flexWrap: "wrap" }}>
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleImageUpload}
+                    accept="image/*"
+                    style={{ display: "none" }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => fileInputRef.current?.click()}
+                    className="btn btn-sm"
+                    style={{
+                      background: "rgba(99,102,241,0.2)",
+                      border: "1px solid rgba(99,102,241,0.4)",
+                      color: "#c7d2fe",
+                      fontSize: 12,
+                      fontWeight: 600,
+                      padding: "6px 12px",
+                      borderRadius: 10,
+                      cursor: "pointer",
+                    }}
+                  >
+                    📷 Фото жүктеу
+                  </button>
+
+                  {avatarUrl && (
+                    <button
+                      type="button"
+                      onClick={() => setAvatarUrl("")}
+                      className="btn btn-sm"
+                      style={{
+                        background: "rgba(239,68,68,0.15)",
+                        border: "1px solid rgba(239,68,68,0.3)",
+                        color: "#fca5a5",
+                        fontSize: 12,
+                        fontWeight: 600,
+                        padding: "6px 12px",
+                        borderRadius: 10,
+                        cursor: "pointer",
+                      }}
+                    >
+                      🗑️ Өшіру
+                    </button>
+                  )}
+
+                  {/* Готовые пресеты аватаров */}
+                  <div style={{ display: "flex", alignItems: "center", gap: 6, marginLeft: 4 }}>
+                    {PRESET_AVATARS.map((preset, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        onClick={() => setAvatarUrl(preset)}
+                        title={`Үлгі ${idx + 1}`}
+                        style={{
+                          width: 26,
+                          height: 26,
+                          borderRadius: "50%",
+                          overflow: "hidden",
+                          border: avatarUrl === preset ? "2px solid #818cf8" : "1px solid rgba(255,255,255,0.2)",
+                          cursor: "pointer",
+                          padding: 0,
+                          background: "none",
+                        }}
+                      >
+                        <img src={preset} alt="" style={{ width: "100%", height: "100%", objectFit: "cover" }} />
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div style={{ display: "flex", gap: 8, marginTop: 10, alignItems: "center", flexWrap: "wrap" }}>
                   <span
                     style={{
                       fontSize: 12,
@@ -560,6 +699,160 @@ export default function ProfilePage() {
                 }}
               >
                 + Қосу
+              </button>
+            </div>
+          </div>
+
+          {/* Интерфейс тақырыбы (Светлая / Темная тема) */}
+          <div className="card" style={{ padding: "28px" }}>
+            <h2
+              style={{
+                margin: "0 0 8px",
+                fontSize: 18,
+                fontWeight: 700,
+                color: "white",
+                letterSpacing: "-0.02em",
+              }}
+            >
+              Интерфейс тақырыбы (Тема интерфейса)
+            </h2>
+            <p style={{ margin: "0 0 18px", fontSize: 13, color: "rgba(255,255,255,0.4)" }}>
+              Өзіңізге ыңғайлы көріністі таңдаңыз: қараңғы немесе жарық ақ фон.
+            </p>
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+                gap: 16,
+              }}
+            >
+              {/* Темная тема */}
+              <button
+                type="button"
+                onClick={() => setTheme("dark")}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 12,
+                  padding: "18px 20px",
+                  borderRadius: 16,
+                  background: theme === "dark" ? "rgba(99,102,241,0.15)" : "rgba(255,255,255,0.03)",
+                  border: theme === "dark" ? "2px solid #6366f1" : "1px solid rgba(255,255,255,0.1)",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  transition: "all 0.2s ease",
+                  boxShadow: theme === "dark" ? "0 8px 24px rgba(99,102,241,0.25)" : "none",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span style={{ fontSize: 24 }}>🌙</span>
+                    <strong style={{ color: "white", fontSize: 15 }}>Күңгірт (Темная)</strong>
+                  </div>
+                  {theme === "dark" && (
+                    <span
+                      style={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: "50%",
+                        background: "#6366f1",
+                        display: "grid",
+                        placeItems: "center",
+                        fontSize: 12,
+                        color: "white",
+                        fontWeight: 700,
+                      }}
+                    >
+                      ✓
+                    </span>
+                  )}
+                </div>
+                <div
+                  style={{
+                    width: "100%",
+                    height: 48,
+                    borderRadius: 10,
+                    background: "#0d0d1a",
+                    border: "1px solid rgba(255,255,255,0.1)",
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "0 12px",
+                    gap: 8,
+                  }}
+                >
+                  <div style={{ width: 14, height: 14, borderRadius: 4, background: "#6366f1" }} />
+                  <div style={{ width: 60, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.3)" }} />
+                  <div style={{ width: 36, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.15)" }} />
+                </div>
+                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>
+                  Түнгі уақытта көзге жайлы қараңғы дизайн.
+                </span>
+              </button>
+
+              {/* Светлая тема */}
+              <button
+                type="button"
+                onClick={() => setTheme("light")}
+                style={{
+                  display: "flex",
+                  flexDirection: "column",
+                  alignItems: "flex-start",
+                  gap: 12,
+                  padding: "18px 20px",
+                  borderRadius: 16,
+                  background: theme === "light" ? "rgba(99,102,241,0.15)" : "rgba(255,255,255,0.03)",
+                  border: theme === "light" ? "2px solid #6366f1" : "1px solid rgba(255,255,255,0.1)",
+                  cursor: "pointer",
+                  textAlign: "left",
+                  transition: "all 0.2s ease",
+                  boxShadow: theme === "light" ? "0 8px 24px rgba(99,102,241,0.25)" : "none",
+                }}
+              >
+                <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                    <span style={{ fontSize: 24 }}>☀️</span>
+                    <strong style={{ color: "white", fontSize: 15 }}>Ашық (Светлая)</strong>
+                  </div>
+                  {theme === "light" && (
+                    <span
+                      style={{
+                        width: 20,
+                        height: 20,
+                        borderRadius: "50%",
+                        background: "#6366f1",
+                        display: "grid",
+                        placeItems: "center",
+                        fontSize: 12,
+                        color: "white",
+                        fontWeight: 700,
+                      }}
+                    >
+                      ✓
+                    </span>
+                  )}
+                </div>
+                <div
+                  style={{
+                    width: "100%",
+                    height: 48,
+                    borderRadius: 10,
+                    background: "#f4f4f9",
+                    border: "1px solid #dcdde8",
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "0 12px",
+                    gap: 8,
+                  }}
+                >
+                  <div style={{ width: 14, height: 14, borderRadius: 4, background: "#4f46e5" }} />
+                  <div style={{ width: 60, height: 8, borderRadius: 4, background: "#94a3b8" }} />
+                  <div style={{ width: 36, height: 8, borderRadius: 4, background: "#cbd5e1" }} />
+                </div>
+                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.45)" }}>
+                  Күндізгі уақытқа арналған ақ, жарық контрастты дизайн.
+                </span>
               </button>
             </div>
           </div>

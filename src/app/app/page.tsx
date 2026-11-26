@@ -370,9 +370,20 @@ export default function AppHome() {
                   background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
                   color: "white",
                   fontWeight: 800,
+                  overflow: "hidden",
+                  display: "grid",
+                  placeItems: "center",
                 }}
               >
-                {user.initials}
+                {user.avatar_url ? (
+                  <img
+                    src={user.avatar_url}
+                    alt={user.name}
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                ) : (
+                  user.initials
+                )}
               </div>
               <div>
                 <strong style={{ color: "white" }}>{user.name}</strong>

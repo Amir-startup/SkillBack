@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { logout, readState, setRemoteUser, subscribe, type SkillState } from "@/lib/store";
 import { createBrowserSupabase } from "@/lib/supabase/browser";
+import { useTheme } from "@/lib/theme";
 
 const links = [
   { href: "/app", label: "Шолу", icon: "🏠" },
@@ -55,6 +56,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const state = useSkillback();
   const [open, setOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
 
   useEffect(() => {
     const supabase = createBrowserSupabase();
@@ -65,17 +67,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         const u = data.user;
         const { data: profile } = await supabase
           .from("profiles")
-          .select("credits, city, full_name")
+          .select("credits, city, full_name, avatar_url")
           .eq("id", u.id)
           .maybeSingle();
 
         const fullName = profile?.full_name ?? u.user_metadata?.full_name ?? u.email?.split("@")[0] ?? "Пайдаланушы";
         const userInitials = u.user_metadata?.initials ?? fullName.slice(0, 2).toUpperCase();
+        const avatarUrl = profile?.avatar_url ?? u.user_metadata?.avatar_url;
         setRemoteUser({
           id: u.id,
           email: u.email ?? "",
           name: fullName,
           initials: userInitials,
+          avatar_url: avatarUrl,
           city: profile?.city ?? u.user_metadata?.city ?? "",
           credits: profile?.credits ?? 0,
           teaches: u.user_metadata?.teaches ?? [],
@@ -142,7 +146,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div style={{ minHeight: "100vh", background: "#0d0d1a", color: "#f0f0ff", width: "100%" }}>
+    <div style={{ minHeight: "100vh", background: "var(--app-bg, #0d0d1a)", color: "var(--app-text, #f0f0ff)", width: "100%" }}>
       <header className="app-nav">
         <div className="inner">
           <Link href="/app" className="logo">
@@ -161,14 +165,54 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             ))}
           </nav>
           <span className="credit">{user.credits} кредит</span>
+
+          {/* Быстрый переключатель темы */}
+          <button
+            type="button"
+            onClick={toggleTheme}
+            title={theme === "dark" ? "Ашық тақырыпқа ауысу (Светлая тема)" : "Күңгірт тақырыпқа ауысу (Темная тема)"}
+            style={{
+              background: "rgba(255,255,255,0.06)",
+              border: "1px solid rgba(255,255,255,0.12)",
+              borderRadius: 12,
+              width: 36,
+              height: 36,
+              display: "grid",
+              placeItems: "center",
+              cursor: "pointer",
+              fontSize: 16,
+              color: "white",
+              transition: "transform 0.15s, background 0.15s",
+              flexShrink: 0,
+            }}
+            aria-label="Тема ауыстыру"
+          >
+            {theme === "dark" ? "🌙" : "☀️"}
+          </button>
+
           <div style={{ position: "relative" }}>
             <button
               className="avatar-btn"
               type="button"
               onClick={() => setOpen((v) => !v)}
               aria-label="Профиль"
+              style={{
+                overflow: "hidden",
+                padding: 0,
+                display: "grid",
+                placeItems: "center",
+                borderRadius: "50%",
+              }}
             >
-              {user.initials}
+              {user.avatar_url ? (
+                <img
+                  src={user.avatar_url}
+                  alt={user.name}
+                  style={{ width: "100%", height: "100%", objectFit: "cover", borderRadius: "50%" }}
+                />
+              ) : (
+                user.initials
+              )}
             </button>
             {open && (
               <div
@@ -176,9 +220,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   position: "absolute",
                   right: 0,
                   top: 48,
-                  width: 230,
-                  background: "rgba(13,13,26,0.95)",
-                  border: "1px solid rgba(255,255,255,0.1)",
+                  width: 240,
+                  background: "var(--app-card, rgba(13,13,26,0.95))",
+                  border: "1px solid rgba(255,255,255,0.12)",
                   borderRadius: 16,
                   boxShadow: "0 24px 60px rgba(0,0,0,0.5)",
                   padding: 12,
@@ -190,23 +234,52 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   href="/app/profile"
                   onClick={() => setOpen(false)}
                   style={{
-                    display: "block",
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 12,
                     textDecoration: "none",
-                    padding: "8px 10px",
-                    borderRadius: 10,
+                    padding: "10px",
+                    borderRadius: 12,
                     marginBottom: 8,
-                    background: "rgba(255,255,255,0.04)",
+                    background: "rgba(255,255,255,0.05)",
                   }}
                 >
-                  <strong style={{ color: "white", fontSize: 15, display: "block" }}>
-                    {user.name}
-                  </strong>
-                  <p
-                    className="small"
-                    style={{ margin: "2px 0 0", color: "rgba(255,255,255,0.4)" }}
+                  <div
+                    style={{
+                      width: 40,
+                      height: 40,
+                      borderRadius: "50%",
+                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      display: "grid",
+                      placeItems: "center",
+                      color: "white",
+                      fontWeight: 700,
+                      fontSize: 14,
+                      overflow: "hidden",
+                      flexShrink: 0,
+                    }}
                   >
-                    {user.city ? `${user.city} · Supabase` : "Supabase"}
-                  </p>
+                    {user.avatar_url ? (
+                      <img
+                        src={user.avatar_url}
+                        alt={user.name}
+                        style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                      />
+                    ) : (
+                      user.initials
+                    )}
+                  </div>
+                  <div style={{ minWidth: 0, flex: 1 }}>
+                    <strong style={{ color: "white", fontSize: 14, display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {user.name}
+                    </strong>
+                    <p
+                      className="small"
+                      style={{ margin: "2px 0 0", color: "rgba(255,255,255,0.45)", fontSize: 12 }}
+                    >
+                      {user.city ? `${user.city} · Supabase` : "Supabase профиль"}
+                    </p>
+                  </div>
                 </Link>
 
                 <Link
@@ -230,6 +303,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   👤 Менің профилім
                 </Link>
 
+                {/* Переключатель темы внутри меню */}
+                <button
+                  type="button"
+                  onClick={() => toggleTheme()}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    width: "100%",
+                    padding: "8px 10px",
+                    borderRadius: 10,
+                    background: "rgba(255,255,255,0.05)",
+                    border: "1px solid rgba(255,255,255,0.08)",
+                    color: "white",
+                    cursor: "pointer",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    marginBottom: 6,
+                  }}
+                >
+                  <span>{theme === "dark" ? "🌙 Күңгірт режим" : "☀️ Ашық режим"}</span>
+                  <span style={{ fontSize: 11, opacity: 0.65 }}>Ауыстыру</span>
+                </button>
+
                 <Link
                   href="/verify"
                   onClick={() => setOpen(false)}
@@ -239,7 +336,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     gap: 8,
                     padding: "8px 10px",
                     borderRadius: 10,
-                    color: "rgba(255,255,255,0.6)",
+                    color: "rgba(255,255,255,0.7)",
                     textDecoration: "none",
                     fontSize: 13,
                     fontWeight: 600,

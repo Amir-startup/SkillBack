@@ -10,6 +10,7 @@ export type PublicUser = {
   teaches: string[];
   learns: string[];
   remote: boolean;
+  avatar_url?: string;
 };
 
 export type Exchange = {
