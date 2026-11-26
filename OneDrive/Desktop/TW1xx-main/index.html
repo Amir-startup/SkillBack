@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS VR — Очки Виртуальной Реальности Нового Поколения</title>
+  <meta name="description" content="Инновационные VR-очки с 4K Micro-OLED дисплеями, 6DoF трекингом и пространственным звуком. Откройте для себя новую цифровую реальность.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Fixed 3D Background Canvas (Moving 3D VR Glasses in Cyberspace) -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-ambient-lights"></div>
+
+  <!-- Scroll Progress Indicator -->
+  <div id="scroll-progress-bar"></div>
+
+  <!-- Site Content -->
+  <div class="content-wrapper">
+
+    <!-- Top Navigation Header -->
+    <header class="header">
+      <div class="container header-container">
+        <a href="#" class="brand-logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M2 10s3-4 10-4 10 4 10 4-1 6-4 7-6-1-6-1-3 2-6 1-4-7-4-7z"></path>
+              <circle cx="7" cy="11" r="2"></circle>
+              <circle cx="17" cy="11" r="2"></circle>
+            </svg>
+          </div>
+          <span>NEXUS<span class="brand-highlight">VR</span></span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">О технологии</a></li>
+          <li><a href="#studio" class="nav-link">3D Модель</a></li>
+          <li><a href="#technology" class="nav-link">Принцип работы</a></li>
+          <li><a href="#simulator" class="nav-link">VR-Симулятор</a></li>
+          <li><a href="#specs" class="nav-link">Характеристики</a></li>
+          <li><a href="#faq" class="nav-link">FAQ</a></li>
+        </ul>
+
+        <div class="header-actions">
+          <!-- Procedural Sound Effects Toggle -->
+          <button id="audio-toggle-btn" class="audio-btn" title="Включить/выключить звуковые эффекты интерфейса">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span>Звук: ВЫКЛ</span>
+          </button>
+
+          <button class="btn-cta open-order-modal header-cta">
+            <span>Тест-драйв</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+
+          <button class="mobile-menu-btn" id="mobile-menu-toggle" aria-label="Открыть меню">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-nav-drawer" id="mobile-nav">
+      <a href="#about" class="mobile-link">О технологии</a>
+      <a href="#studio" class="mobile-link">3D Модель VR-очков</a>
+      <a href="#technology" class="mobile-link">Принцип работы</a>
+      <a href="#simulator" class="mobile-link">VR-Симулятор</a>
+      <a href="#specs" class="mobile-link">Характеристики</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <button class="btn-cta open-order-modal" style="width: 100%; justify-content: center; margin-top: 10px;">Записаться на тест-драйв</button>
+    </div>
+
+    <!-- 1. HERO SECTION (With Exact Opening Definition Quote) -->
+    <section class="section hero-section" id="about">
+      <div class="container hero-grid">
+        <div class="hero-content">
+
+          <!-- High-Tech Badge -->
+          <div class="hero-badge-container">
+            <span class="badge-pulse-dot"></span>
+            <span class="badge-text">ТЕХНОЛОГИЯ ВИРТУАЛЬНОЙ РЕАЛЬНОСТИ // VIRTUAL REALITY</span>
+          </div>
+
+          <!-- THE REQUIRED QUOTE (Immediately seen on opening the website) -->
+          <div class="hero-definition-card">
+            <div class="definition-glow-bar"></div>
+            <div class="card-header-bar">
+              <div class="definition-tag">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="16" x2="12" y2="12"></line>
+                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                </svg>
+                <span>ОПРЕДЕЛЕНИЕ ТЕХНОЛОГИИ</span>
+              </div>
+              <button id="speak-quote-btn" class="speak-btn" title="Прослушать определение с помощью синтезатора речи">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                </svg>
+                <span>Озвучить</span>
+              </button>
+            </div>
+            <blockquote class="hero-quote-text">
+              «VR-очки— это специальные устройства, которые надеваются на голову и создают для пользователя иллюзию присутствия в трехмерном виртуальном мире»
+            </blockquote>
+          </div>
+
+          <!-- Hero Main Title -->
+          <h1 class="hero-title">
+            Погрузитесь в <br>
+            <span class="gradient-text">новую реальность</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            Ощутите полное стирание грани между физическим и цифровым миром. Сверхчеткая оптика Pancake, пространственный звук Spatial Audio и трекинг движений с точностью до миллиметра.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="hero-actions">
+            <a href="#studio" class="btn-cta">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+                <polyline points="2 17 12 22 22 17"></polyline>
+                <polyline points="2 12 12 17 22 12"></polyline>
+              </svg>
+              <span>Исследовать 3D модель</span>
+            </a>
+
+            <a href="#simulator" class="btn-secondary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+              <span>Взгляд изнутри очков</span>
+            </a>
+          </div>
+
+          <!-- Quick Metrics Row -->
+          <div class="hero-stats-row">
+            <div class="stat-item">
+              <span class="stat-value">4K</span>
+              <span class="stat-label">Micro-OLED на глаз</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">120 Гц</span>
+              <span class="stat-label">Частота обновления</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">110°</span>
+              <span class="stat-label">Угол обзора FOV</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value">&lt; 12 мс</span>
+              <span class="stat-label">Задержка трекинга</span>
+            </div>
+          </div>
+
+          <!-- PC Desktop Connection & Mobile Support Banner -->
+          <div class="hero-pc-banner">
+            <div class="pc-banner-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <div class="pc-banner-content">
+              <h4>Подключение рабочего стола через ПК и поддержка смартфонов</h4>
+              <p>
+                Транслируйте экран вашего ПК на 3 огромных виртуальных 4K-монитора по Wi-Fi 7 или USB-C (40 Гбит/с). Играйте в игры SteamVR с компьютера или используйте автономно со смартфоном (iOS и Android) — новейшие технологии 2026 года!
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Interactive Hero Showcase Column -->
+        <div class="hero-showcase-column">
+          <div class="hero-visual-card">
+            <div class="visual-badge">
+              <span class="badge-pulse-dot"></span>
+              <span>ИНТЕРАКТИВНАЯ 3D-МОДЕЛЬ // В РЕАЛЬНОМ ВРЕМЕНИ</span>
+            </div>
+            <div class="visual-pills">
+              <span class="pill-item">Плавное 3D вращение</span>
+              <span class="pill-item">PBR оптика Pancake</span>
+              <span class="pill-item">Micro-OLED 4K</span>
+              <span class="pill-item">6DoF Пространство</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INTERACTIVE 3D STUDIO INSPECTOR SECTION (Showing the moving 3D VR glasses) -->
+    <section class="section studio-section" id="studio">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ИНТЕРАКТИВНЫЙ 3D ИНСПЕКТОР</span>
+          <h2 class="section-title">Изучите VR-очки со всех сторон</h2>
+          <p class="section-subtitle">
+            Вращайте модель курсором на 360°, приближайте колесиком мыши, меняйте цветовые темы и нажимайте на интерактивные точки для изучения оптических систем.
+          </p>
+        </div>
+
+        <div class="studio-wrapper">
+          <!-- Studio Top Toolbar -->
+          <div class="studio-toolbar">
+            <!-- Angles -->
+            <div class="toolbar-group">
+              <span class="toolbar-label">Ракурс:</span>
+              <div class="pill-btn-group">
+                <button class="angle-btn active" data-angle="isometric">360° Тур</button>
+                <button class="angle-btn" data-angle="front">Фронт</button>
+                <button class="angle-btn" data-angle="lenses">Линзы изнутри</button>
+                <button class="angle-btn" data-angle="side">Профиль</button>
+                <button class="angle-btn" data-angle="top">Сверху</button>
+              </div>
+            </div>
+
+            <!-- Color Swatches -->
+            <div class="toolbar-group">
+              <span class="toolbar-label">Цвет корпуса:</span>
+              <div class="color-swatches">
+                <button class="color-swatch swatch-obsidian active" data-theme="obsidian" title="Cosmic Obsidian"></button>
+                <button class="color-swatch swatch-glacier" data-theme="glacier" title="Glacier Pure"></button>
+                <button class="color-swatch swatch-cyber" data-theme="cyber" title="Cyber Neon"></button>
+                <button class="color-swatch swatch-titanium" data-theme="titanium" title="Titanium Gold"></button>
+              </div>
+            </div>
+
+            <!-- Render Modes -->
+            <div class="toolbar-group">
+              <span class="toolbar-label">Режим:</span>
+              <div class="pill-btn-group">
+                <button class="mode-btn active" data-mode="realistic">PBR</button>
+                <button class="mode-btn" data-mode="wireframe">Сетка</button>
+                <button class="mode-btn" data-mode="hologram">Голограмма</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3D Viewport with Hotspots Overlay -->
+          <div id="studio-canvas-container">
+            <canvas id="studio-canvas"></canvas>
+            <div id="hotspots-overlay"></div>
+          </div>
+
+          <!-- Studio Footer Controls & Hints -->
+          <div class="studio-footer-bar">
+            <div class="studio-instructions">
+              <div class="instruction-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M12 2v20M2 12h20"></path>
+                </svg>
+                <span>Зажмите ЛКМ для свободного вращения</span>
+              </div>
+              <div class="instruction-item">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Колесико для зума</span>
+              </div>
+            </div>
+
+            <div class="toolbar-group">
+              <button id="btn-auto-rotate" class="audio-btn active">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                </svg>
+                <span class="label">Вращение: Вкл</span>
+              </button>
+              <button id="btn-reset-view" class="audio-btn">
+                <span>Сбросить вид</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. HOW IT WORKS (Technology Breakdown) -->
+    <section class="section" id="technology">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ТЕХНОЛОГИЧЕСКИЙ СТЕК</span>
+          <h2 class="section-title">Как устроены VR-очки</h2>
+          <p class="section-subtitle">
+            Сочетание передовой оптической физики, высокоскоростных дисплеев и искусственного интеллекта для создания реалистичной иллюзии присутствия.
+          </p>
+        </div>
+
+        <div class="tech-grid">
+          <!-- Card 1 -->
+          <div class="tech-card">
+            <div class="tech-card-num">01 // OPTICS</div>
+            <div class="tech-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"></circle>
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"></path>
+              </svg>
+            </div>
+            <h3>Бинокулярная оптика Pancake</h3>
+            <p>
+              Каждый глаз получает отдельное изображение со смещенного ракурса. Сложенная поляризационная оптика устраняет хроматические аберрации и сокращает толщину очков в 2.5 раза.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="tech-card">
+            <div class="tech-card-num">02 // TRACKING</div>
+            <div class="tech-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3>6 степеней свободы (6DoF)</h3>
+            <p>
+              Встроенные гироскопы, акселерометры и 4 внешние камеры непрерывно сканируют геометрию комнаты. Вы можете свободно наклоняться, приседать и ходить в виртуальном пространстве.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="tech-card">
+            <div class="tech-card-num">03 // AUDIO</div>
+            <div class="tech-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+              </svg>
+            </div>
+            <h3>Пространственный 3D-звук</h3>
+            <p>
+              Алгоритмы HRTF моделируют прохождение звуковых волн сквозь виртуальные стены и объекты. Вы на слух определяете точное расстояние и направление до источника звука.
+            </p>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="tech-card">
+            <div class="tech-card-num">04 // DISPLAY</div>
+            <div class="tech-icon-box">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                <line x1="8" y1="21" x2="16" y2="21"></line>
+                <line x1="12" y1="17" x2="12" y2="21"></line>
+              </svg>
+            </div>
+            <h3>4K Micro-OLED 120Hz</h3>
+            <p>
+              Плотность свыше 3500 пикселей на дюйм полностью побеждает эффект «москитной сетки» (screen door effect). Плавные 120 кадров в секунду гарантируют комфорт без головокружения.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE VR GAMING & FIRST-PERSON SIMULATOR -->
+    <section class="section simulator-section" id="simulator">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ВИД ОТ ПЕРВОГО ЛИЦА В ИГРАХ // СИМУЛЯТОР</span>
+          <h2 class="section-title">Погрузитесь в игру от первого лица</h2>
+          <p class="section-subtitle">
+            Нажмите кнопку «Надеть VR-очки», чтобы ощутить плавный переход в виртуальный мир. Перемещайтесь по свободным точкам локации и управляйте обзором на 360°.
+          </p>
+        </div>
+
+        <div class="sim-container expanded">
+          <!-- Gaming & Simulator Action Header Bar -->
+          <div class="sim-toolbar">
+            <!-- Wear VR Headset Action Button -->
+            <button id="btn-wear-vr" class="btn-wear-vr">
+              <span class="btn-wear-icon">🥽</span>
+              <span>НАДЕТЬ VR-ОЧКИ И ВОЙТИ В ИГРУ</span>
+            </button>
+
+            <!-- Waypoint Locomotion Buttons (Freely move to spots in the game world) -->
+            <div class="sim-waypoints-bar">
+              <span class="waypoints-label">Локации:</span>
+              <div class="pill-btn-group">
+                <button class="sim-waypoint-btn active" data-waypoint="arena">📍 Главная Арена</button>
+                <button class="sim-waypoint-btn" data-waypoint="desktop">🖥️ Рабочий Стол ПК</button>
+                <button class="sim-waypoint-btn" data-waypoint="tower">🏙️ Смотровая Башня</button>
+                <button class="sim-waypoint-btn" data-waypoint="bridge">🌉 Неоновый Мост</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Expanded 3D Viewport with Live Headset & First-Person World -->
+          <div id="sim-viewport">
+            <canvas id="sim-canvas"></canvas>
+
+            <!-- Cinematic Lens Mask & Peripheral Vignette (Activates when worn) -->
+            <div class="sim-vr-mask"></div>
+
+            <!-- In-Game 3D Telemetry HUD Overlay -->
+            <div class="sim-hud-overlay">
+              <div class="sim-hud-top">
+                <div class="sim-hud-badge-group">
+                  <span class="badge-pulse-dot"></span>
+                  <span class="sim-hud-title" id="waypoint-badge">РЕЖИМ: ГЛАВНАЯ АРЕНА (120 FPS)</span>
+                </div>
+                <div class="sim-hud-telemetry">
+                  <span>120 FPS // ULTRA-SMOOTH</span>
+                  <span>LATENCY: 6.8ms (Wi-Fi 7)</span>
+                </div>
+              </div>
+
+              <div class="sim-hud-center"></div>
+
+              <div class="sim-hud-bottom">
+                <span id="waypoint-explanation">
+                  Плавное скольжение без задержек. Угол обзора 110° и частота 120 Гц исключают укачивание.
+                </span>
+                <span class="hud-tech-tag">[ 6DoF MOTION TRACKING // PC VR STREAM ]</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Explanatory Info Row (PC Gaming, Smoothness, Mobile) -->
+          <div class="sim-features-grid">
+            <div class="sim-feature-box">
+              <div class="sim-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <div class="sim-feature-info">
+                <h4>Плавность 120 FPS без укачивания</h4>
+                <p>
+                  Движения камеры и головы согласованы с точностью до 1 миллисекунды. Никакого дискомфорта — только чистое ощущение присутствия.
+                </p>
+              </div>
+            </div>
+
+            <div class="sim-feature-box">
+              <div class="sim-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                  <line x1="8" y1="21" x2="16" y2="21"></line>
+                  <line x1="12" y1="17" x2="12" y2="21"></line>
+                </svg>
+              </div>
+              <div class="sim-feature-info">
+                <h4>Удобно для тех, у кого есть ПК</h4>
+                <p>
+                  Подключите шлем к компьютеру и разверните рабочий стол на 3 огромных виртуальных экрана 4K. Запускайте любые игры со SteamVR и Oculus!
+                </p>
+              </div>
+            </div>
+
+            <div class="sim-feature-box">
+              <div class="sim-feature-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
+                  <line x1="12" y1="18" x2="12.01" y2="18"></line>
+                </svg>
+              </div>
+              <div class="sim-feature-info">
+                <h4>Доступно и на смартфонах</h4>
+                <p>
+                  Новейшая технология: подключение к телефонам iOS и Android. Смотрите пространственные 3D-видео и запускайте приложения в любом месте!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. APPLICATION FIELDS -->
+    <section class="section" id="applications">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">СФЕРЫ ПРИМЕНЕНИЯ</span>
+          <h2 class="section-title">Где используются VR-очки</h2>
+          <p class="section-subtitle">
+            Виртуальная реальность вышла далеко за рамки видеоигр и трансформирует ключевые отрасли человечества.
+          </p>
+        </div>
+
+        <div class="apps-grid">
+          <div class="app-card">
+            <span class="app-card-badge">ENTERTAINMENT</span>
+            <h3>Гейминг и Киберспорт</h3>
+            <p>
+              Полное физическое присутствие в виртуальных мирах. Вы целитесь собственными руками, уворачиваетесь от выстрелов телом и исследуете миры с фотореалистичной графикой.
+            </p>
+            <ul class="app-features-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Поддержка SteamVR, OpenXR, Unreal Engine 5</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Тактильная отдача высокой четкости</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="app-card">
+            <span class="app-card-badge">MEDICINE & SCIENCE</span>
+            <h3>Медицина и Хирургия</h3>
+            <p>
+              Хирурги отрабатывают сложнейшие операции на точных 3D-моделях органов пациентов перед реальным вмешательством, минимизируя риски до нуля.
+            </p>
+            <ul class="app-features-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Субмиллиметровая точность отслеживания пальцев</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Анатомические симуляции в масштабе 1:1</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="app-card">
+            <span class="app-card-badge">ARCHITECTURE & CAD</span>
+            <h3>Архитектура и Дизайн</h3>
+            <p>
+              Архитекторы и заказчики могут войти внутрь здания еще до начала строительных работ, оценить естественное освещение, эргономику и материалы.
+            </p>
+            <ul class="app-features-list">
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Интеграция с Revit, Blender, AutoCAD</span>
+              </li>
+              <li>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Совместные виртуальные презентации команд</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. TECHNICAL SPECIFICATIONS -->
+    <section class="section" id="specs">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">СПЕЦИФИКАЦИЯ</span>
+          <h2 class="section-title">Технические характеристики</h2>
+          <p class="section-subtitle">
+            Флагманское аппаратное обеспечение, спроектированное для максимального комфорта и производительности.
+          </p>
+        </div>
+
+        <div class="specs-table-wrapper">
+          <div class="specs-grid">
+            <div class="spec-category">
+              <h3 class="spec-cat-title">Оптика и Дисплей</h3>
+              <div class="spec-item">
+                <span class="spec-name">Тип дисплея</span>
+                <span class="spec-val">Dual Micro-OLED 4K</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Разрешение</span>
+                <span class="spec-val">3840 × 3550 на каждый глаз</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Частота обновления</span>
+                <span class="spec-val">90 / 120 Гц с адаптивным VRR</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Угол обзора (FOV)</span>
+                <span class="spec-val">110° диагональный</span>
+              </div>
+            </div>
+
+            <div class="spec-category">
+              <h3 class="spec-cat-title">Трекинг и Сенсоры</h3>
+              <div class="spec-item">
+                <span class="spec-name">Тип трекинга</span>
+                <span class="spec-val">Внутренний 6DoF (Inside-Out)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Оптические камеры</span>
+                <span class="spec-val">4 широкоугольные + 2 RGB Pass-through</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Глубинный сенсор</span>
+                <span class="spec-val">Solid-State LiDAR Scanner</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Отслеживание взгляда</span>
+                <span class="spec-val">Eye Tracking для фовеального рендеринга</span>
+              </div>
+            </div>
+
+            <div class="spec-category">
+              <h3 class="spec-cat-title">Эргономика и Питание</h3>
+              <div class="spec-item">
+                <span class="spec-name">Масса шлема</span>
+                <span class="spec-val">385 грамм (сбалансированный вес)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Время работы</span>
+                <span class="spec-val">До 3.5 часов (встроенный + внешний акб)</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Аудиосистема</span>
+                <span class="spec-val">Spatial 3D Audio + 4 микрофона</span>
+              </div>
+              <div class="spec-item">
+                <span class="spec-name">Подключение</span>
+                <span class="spec-val">Wi-Fi 7, Bluetooth 5.4, USB-C 40Gbps</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. INTERACTIVE FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">ВОПРОСЫ И ОТВЕТЫ</span>
+          <h2 class="section-title">Часто задаваемые вопросы</h2>
+          <p class="section-subtitle">
+            Все, что нужно знать перед погружением в виртуальную реальность.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item active">
+            <button class="faq-question">
+              <span>Будет ли кружиться голова в VR-очках?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              В шлемах нового поколения проблема укачивания сведена к минимуму благодаря сверхнизкой задержке отклика (менее 12 мс) и высокой частоте обновления 120 Гц. Картинка обновляется синхронно с движениями вашей головы без малейшего запаздывания.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Можно ли использовать VR-очки в очках для зрения?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Да, эргономичная лицевая накладка спроектирована с учетом пространства для стандартных диоптрийных очков. Также поддерживаются магнитные сменные линзы с вашей индивидуальной оптической коррекцией.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Нужен ли мощный компьютер для работы?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              VR-очки являются гибридными: они работают автономно благодаря встроенному чипсету, а также могут подключаться к ПК через Wi-Fi 7 или оптический кабель USB-C для запуска требовательных AAA-игр и профессиональных CAD-приложений.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Сколько свободного места требуется в комнате?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              Вы можете комфортно играть сидя или стоя на месте 1×1 метр. Для перемещения по комнате рекомендуется зона от 2×2 метра. Встроенная система безопасности Guardian очертит виртуальную сетку границ вашей комнаты, предотвращая столкновения с мебелью.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. CALL TO ACTION BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner-wrapper">
+          <h2>Готовы прикоснуться к будущему?</h2>
+          <p>
+            Запишитесь на бесплатный тест-драйв в наших демонстрационных залах или оформите предзаказ со скидкой 15%.
+          </p>
+          <button class="btn-cta open-order-modal" style="font-size: 1.1rem; padding: 14px 36px;">
+            <span>Записаться на тест-драйв</span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="brand-logo">
+              <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M2 10s3-4 10-4 10 4 10 4-1 6-4 7-6-1-6-1-3 2-6 1-4-7-4-7z"></path>
+                  <circle cx="7" cy="11" r="2"></circle>
+                  <circle cx="17" cy="11" r="2"></circle>
+                </svg>
+              </div>
+              <span>NEXUS<span class="brand-highlight">VR</span></span>
+            </a>
+            <p>
+              Лидер в сфере разработки аппаратных решений виртуальной и дополненной реальности. Будущее начинается сегодня.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h4>Продукты</h4>
+            <ul class="footer-links">
+              <li><a href="#studio">NEXUS Vision Pro</a></li>
+              <li><a href="#studio">Контроллеры Haptic</a></li>
+              <li><a href="#studio">Аксессуары и оптика</a></li>
+              <li><a href="#specs">Спецификация SDK</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Экосистема</h4>
+            <ul class="footer-links">
+              <li><a href="#technology">VR Разработка</a></li>
+              <li><a href="#simulator">Симулятор очков</a></li>
+              <li><a href="#applications">Корпоративные решения</a></li>
+              <li><a href="#faq">База знаний и FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4>Контакты</h4>
+            <ul class="footer-links">
+              <li><a href="#">vr-support@nexus-reality.io</a></li>
+              <li><a href="#">8 (800) 555-01-99</a></li>
+              <li><a href="#">Шоурум: Технопарк, этаж 4</a></li>
+              <li><a href="#">Пресс-служба</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 NEXUS VR Inc. Все права защищены.</span>
+          <span>Разработано с использованием Three.js и WebGL.</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Test Drive / Pre-Order Modal Window -->
+  <div class="modal-overlay" id="order-modal">
+    <div class="modal-content">
+      <button class="modal-close-btn" id="close-modal-btn" aria-label="Закрыть модальное окно">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <h3 class="modal-title">Запись на VR Тест-драйв</h3>
+      <p class="modal-desc">
+        Попробуйте флагманские VR-очки вживую в нашем высокотехнологичном шоуруме или закажите индивидуальную демонстрацию.
+      </p>
+
+      <form id="order-form">
+        <div class="form-group">
+          <label for="user-name">Ваше имя</label>
+          <input type="text" id="user-name" class="form-input" placeholder="Александр" required>
+        </div>
+
+        <div class="form-group">
+          <label for="user-phone">Телефон или Telegram</label>
+          <input type="text" id="user-phone" class="form-input" placeholder="+7 (999) 000-00-00" required>
+        </div>
+
+        <div class="form-group">
+          <label for="user-color">Желаемый цвет шлема</label>
+          <select id="user-color" class="form-input" style="background: #0f1629; color: #fff;">
+            <option value="obsidian">Cosmic Obsidian (Глубокий черный с кибер-подсветкой)</option>
+            <option value="glacier">Glacier Pure (Керамический белый)</option>
+            <option value="cyber">Cyber Neon (Неоновый киберпанк)</option>
+            <option value="titanium">Titanium Gold (Титан с золотом)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-cta" style="width: 100%; justify-content: center; margin-top: 10px; padding: 14px;">
+          <span>Подтвердить запись</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Scripts: Local Three.js with CDN Fallback -->
+  <script src="libs/three.min.js"></script>
+  <script src="libs/OrbitControls.js"></script>
+  <script src="libs/gsap.min.js"></script>
+
+  <!-- Application Modules -->
+  <script src="js/audio.js"></script>
+  <script src="js/headset-model.js"></script>
+  <script src="js/background-scene.js"></script>
+  <script src="js/interactive-studio.js"></script>
+  <script src="js/vr-simulator.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>
