@@ -14,11 +14,7 @@
 
 ## Дизайн
 
-Juno (Dribbble) вдохновленный тёмный SaaS дизайн:
-- 🌙 Dark mode (glassmorphism карточки)
-- 🎨 Gradient text (`indigo → violet → purple`)
-- ✨ Subtle glow effects
-- 📱 Fully responsive (мобильды bottom nav)
+
 
 ---
 
