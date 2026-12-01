@@ -308,9 +308,9 @@ export default function ProfilePage() {
                     onClick={() => fileInputRef.current?.click()}
                     className="btn btn-sm"
                     style={{
-                      background: "rgba(99,102,241,0.2)",
-                      border: "1px solid rgba(99,102,241,0.4)",
-                      color: "#c7d2fe",
+                      background: "rgba(255, 75, 0, 0.18)",
+                      border: "1px solid rgba(255, 85, 0, 0.35)",
+                      color: "#ffd1b3",
                       fontSize: 12,
                       fontWeight: 600,
                       padding: "6px 12px",
@@ -354,7 +354,7 @@ export default function ProfilePage() {
                           height: 26,
                           borderRadius: "50%",
                           overflow: "hidden",
-                          border: avatarUrl === preset ? "2px solid #818cf8" : "1px solid rgba(255,255,255,0.2)",
+                          border: avatarUrl === preset ? "2px solid #ff5500" : "1px solid rgba(255,255,255,0.2)",
                           cursor: "pointer",
                           padding: 0,
                           background: "none",
@@ -373,9 +373,9 @@ export default function ProfilePage() {
                       fontWeight: 700,
                       padding: "4px 10px",
                       borderRadius: 999,
-                      background: "rgba(99,102,241,0.15)",
-                      color: "#818cf8",
-                      border: "1px solid rgba(99,102,241,0.25)",
+                      background: "rgba(255, 75, 0, 0.14)",
+                      color: "#ffa366",
+                      border: "1px solid rgba(255, 85, 0, 0.3)",
                     }}
                   >
                     Supabase Auth
@@ -418,14 +418,14 @@ export default function ProfilePage() {
             <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
               <div
                 style={{
-                  background: "rgba(200,241,105,0.12)",
-                  border: "1px solid rgba(200,241,105,0.25)",
+                  background: "rgba(255, 75, 0, 0.12)",
+                  border: "1px solid rgba(255, 85, 0, 0.28)",
                   padding: "10px 16px",
                   borderRadius: 14,
                   textAlign: "center",
                 }}
               >
-                <div style={{ fontSize: 18, fontWeight: 800, color: "var(--lime, #c8f169)" }}>
+                <div style={{ fontSize: 18, fontWeight: 800, color: "#ff8533" }}>
                   {credits}
                 </div>
                 <div style={{ fontSize: 11, color: "rgba(255,255,255,0.4)", fontWeight: 600 }}>
@@ -534,9 +534,9 @@ export default function ProfilePage() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 6,
-                      background: "rgba(99,102,241,0.15)",
-                      border: "1px solid rgba(99,102,241,0.3)",
-                      color: "#c7d2fe",
+                      background: "rgba(255, 75, 0, 0.14)",
+                      border: "1px solid rgba(255, 85, 0, 0.3)",
+                      color: "#ffd1b3",
                       padding: "6px 12px",
                       borderRadius: 999,
                       fontSize: 13,
@@ -592,9 +592,9 @@ export default function ProfilePage() {
                 className="btn btn-sm"
                 onClick={handleAddTeach}
                 style={{
-                  background: "rgba(99,102,241,0.2)",
-                  color: "#818cf8",
-                  border: "1px solid rgba(99,102,241,0.3)",
+                  background: "rgba(255, 75, 0, 0.18)",
+                  color: "#ffa366",
+                  border: "1px solid rgba(255, 85, 0, 0.35)",
                   padding: "0 18px",
                   fontWeight: 700,
                 }}
@@ -634,9 +634,9 @@ export default function ProfilePage() {
                       display: "inline-flex",
                       alignItems: "center",
                       gap: 6,
-                      background: "rgba(139,92,246,0.15)",
-                      border: "1px solid rgba(139,92,246,0.3)",
-                      color: "#ddd6fe",
+                      background: "rgba(255, 110, 0, 0.14)",
+                      border: "1px solid rgba(255, 110, 0, 0.3)",
+                      color: "#ffe0cc",
                       padding: "6px 12px",
                       borderRadius: 999,
                       fontSize: 13,
@@ -692,9 +692,9 @@ export default function ProfilePage() {
                 className="btn btn-sm"
                 onClick={handleAddLearn}
                 style={{
-                  background: "rgba(139,92,246,0.2)",
-                  color: "#a78bfa",
-                  border: "1px solid rgba(139,92,246,0.3)",
+                  background: "rgba(255, 110, 0, 0.18)",
+                  color: "#ffb380",
+                  border: "1px solid rgba(255, 110, 0, 0.35)",
                   padding: "0 18px",
                   fontWeight: 700,
                 }}
@@ -739,12 +739,12 @@ export default function ProfilePage() {
                   gap: 12,
                   padding: "18px 20px",
                   borderRadius: 16,
-                  background: theme === "dark" ? "rgba(99,102,241,0.15)" : "rgba(255,255,255,0.03)",
-                  border: theme === "dark" ? "2px solid #6366f1" : "1px solid rgba(255,255,255,0.1)",
+                  background: theme === "dark" ? "rgba(255, 75, 0, 0.15)" : "rgba(255,255,255,0.03)",
+                  border: theme === "dark" ? "2px solid #ff5500" : "1px solid rgba(255,255,255,0.1)",
                   cursor: "pointer",
                   textAlign: "left",
                   transition: "all 0.2s ease",
-                  boxShadow: theme === "dark" ? "0 8px 24px rgba(99,102,241,0.25)" : "none",
+                  boxShadow: theme === "dark" ? "0 8px 24px rgba(255, 75, 0, 0.25)" : "none",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
@@ -758,7 +758,7 @@ export default function ProfilePage() {
                         width: 20,
                         height: 20,
                         borderRadius: "50%",
-                        background: "#6366f1",
+                        background: "#ff5500",
                         display: "grid",
                         placeItems: "center",
                         fontSize: 12,
@@ -775,7 +775,7 @@ export default function ProfilePage() {
                     width: "100%",
                     height: 48,
                     borderRadius: 10,
-                    background: "#0d0d1a",
+                    background: "#070709",
                     border: "1px solid rgba(255,255,255,0.1)",
                     display: "flex",
                     alignItems: "center",
@@ -783,7 +783,7 @@ export default function ProfilePage() {
                     gap: 8,
                   }}
                 >
-                  <div style={{ width: 14, height: 14, borderRadius: 4, background: "#6366f1" }} />
+                  <div style={{ width: 14, height: 14, borderRadius: 4, background: "#ff5500" }} />
                   <div style={{ width: 60, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.3)" }} />
                   <div style={{ width: 36, height: 8, borderRadius: 4, background: "rgba(255,255,255,0.15)" }} />
                 </div>
@@ -803,12 +803,12 @@ export default function ProfilePage() {
                   gap: 12,
                   padding: "18px 20px",
                   borderRadius: 16,
-                  background: theme === "light" ? "rgba(99,102,241,0.15)" : "rgba(255,255,255,0.03)",
-                  border: theme === "light" ? "2px solid #6366f1" : "1px solid rgba(255,255,255,0.1)",
+                  background: theme === "light" ? "rgba(255, 75, 0, 0.15)" : "rgba(255,255,255,0.03)",
+                  border: theme === "light" ? "2px solid #ff5500" : "1px solid rgba(255,255,255,0.1)",
                   cursor: "pointer",
                   textAlign: "left",
                   transition: "all 0.2s ease",
-                  boxShadow: theme === "light" ? "0 8px 24px rgba(99,102,241,0.25)" : "none",
+                  boxShadow: theme === "light" ? "0 8px 24px rgba(255, 75, 0, 0.25)" : "none",
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", width: "100%", alignItems: "center" }}>
@@ -822,7 +822,7 @@ export default function ProfilePage() {
                         width: 20,
                         height: 20,
                         borderRadius: "50%",
-                        background: "#6366f1",
+                        background: "#ff5500",
                         display: "grid",
                         placeItems: "center",
                         fontSize: 12,

@@ -121,7 +121,7 @@ export default function MessagesPage() {
                       width: 40,
                       height: 40,
                       borderRadius: 12,
-                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      background: "linear-gradient(135deg, #ff6200, #ff3400)",
                       color: "white",
                       fontWeight: 800,
                       fontSize: 13,
@@ -182,7 +182,7 @@ export default function MessagesPage() {
             <div
               className="avatar"
               style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                background: "linear-gradient(135deg, #ff6200, #ff3400)",
                 color: "white",
                 fontWeight: 800,
                 width: 40,
@@ -258,7 +258,7 @@ export default function MessagesPage() {
             <button
               className="btn"
               style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                background: "linear-gradient(135deg, #ff6200, #ff3400)",
                 color: "white",
                 padding: "12px 20px",
                 flexShrink: 0,

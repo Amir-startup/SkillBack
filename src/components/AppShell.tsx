@@ -114,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         style={{
           minHeight: "100vh",
-          background: "#0d0d1a",
+          background: "#070709",
           display: "grid",
           placeItems: "center",
         }}
@@ -123,8 +123,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           style={{
             width: 40,
             height: 40,
-            border: "3px solid rgba(99,102,241,0.3)",
-            borderTopColor: "#6366f1",
+            border: "3px solid rgba(255, 75, 0, 0.25)",
+            borderTopColor: "#ff5500",
             borderRadius: "50%",
             animation: "spin 0.8s linear infinite",
           }}

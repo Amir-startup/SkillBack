@@ -370,13 +370,13 @@ export default function HomePage() {
                 marginBottom: 16,
                 padding: "5px 12px",
                 borderRadius: 999,
-                background: "rgba(99,102,241,0.1)",
-                border: "1px solid rgba(99,102,241,0.2)",
+                background: "rgba(255, 75, 0, 0.12)",
+                border: "1px solid rgba(255, 85, 0, 0.28)",
                 fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#818cf8",
+                color: "#ffa366",
               }}
             >
               Процесс
@@ -448,13 +448,13 @@ export default function HomePage() {
                 marginBottom: 16,
                 padding: "5px 12px",
                 borderRadius: 999,
-                background: "rgba(139,92,246,0.1)",
-                border: "1px solid rgba(139,92,246,0.2)",
+                background: "rgba(255, 75, 0, 0.12)",
+                border: "1px solid rgba(255, 85, 0, 0.28)",
                 fontSize: 11,
                 fontWeight: 700,
                 letterSpacing: "0.1em",
                 textTransform: "uppercase",
-                color: "#a78bfa",
+                color: "#ffa366",
               }}
             >
               Мүмкіндіктер
@@ -468,37 +468,37 @@ export default function HomePage() {
                 icon: "🔄",
                 title: "Дағды алмасу",
                 text: "Ақшасыз: бір сағат үйрет — бір кредит ал, кредитті кез келген тәлімгерге жұмса.",
-                color: "#6366f1",
+                color: "#ff5500",
               },
               {
                 icon: "🎯",
                 title: "Жұп іздеу",
                 text: "AI алгоритм сенің тізімдеріңді айнадай сәйкес адамдармен байланыстырады.",
-                color: "#8b5cf6",
+                color: "#ff7700",
               },
               {
                 icon: "📹",
                 title: "Онлайн сабақтар",
                 text: "Бейнеқоңырау, экранды бөлісу, жазба — ноутбук пен интернет жеткілікті.",
-                color: "#a855f7",
+                color: "#ff9900",
               },
               {
                 icon: "⭐",
                 title: "Кері байланыс",
                 text: "Әр сабақтан кейін екі жақ та пікір қалдырады: не жақсы болды, нені жақсартуға болады.",
-                color: "#6366f1",
+                color: "#ff5500",
               },
               {
                 icon: "🏆",
                 title: "Рейтинг жүйесі",
                 text: "Ең жақсы тәлімгерлер жоғарыда тұрады. Дұрыс жұп табу оңай.",
-                color: "#8b5cf6",
+                color: "#ff7700",
               },
               {
                 icon: "🛡️",
                 title: "Telegram верификация",
                 text: "Telegram бот арқылы жылдам аутентификация — басқа сайттардағыдай.",
-                color: "#a855f7",
+                color: "#ff9900",
               },
             ].map((f) => (
               <article

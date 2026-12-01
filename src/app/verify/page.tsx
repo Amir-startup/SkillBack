@@ -176,12 +176,12 @@ export default function VerifyPage() {
                   width: 80,
                   height: 80,
                   borderRadius: "50%",
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                  background: "linear-gradient(135deg, #ff6200, #ff3400)",
                   display: "grid",
                   placeItems: "center",
                   margin: "0 auto 24px",
                   fontSize: 36,
-                  boxShadow: "0 0 60px rgba(99,102,241,0.5)",
+                  boxShadow: "0 0 60px rgba(255, 75, 0, 0.5)",
                 }}
               >
                 ✓
@@ -204,11 +204,11 @@ export default function VerifyPage() {
               <button
                 className="btn"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                  background: "linear-gradient(135deg, #ff6200, #ff3400)",
                   color: "white",
                   padding: "14px 32px",
                   fontSize: 16,
-                  boxShadow: "0 8px 24px rgba(99,102,241,0.4)",
+                  boxShadow: "0 8px 24px rgba(255, 75, 0, 0.4)",
                 }}
                 onClick={() => router.push("/app")}
               >
@@ -228,7 +228,7 @@ export default function VerifyPage() {
               <button
                 className="btn"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                  background: "linear-gradient(135deg, #ff6200, #ff3400)",
                   color: "white",
                   padding: "12px 24px",
                 }}
@@ -274,7 +274,7 @@ export default function VerifyPage() {
                         href="https://t.me/SkillbackBot"
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ color: "#818cf8", textDecoration: "none", fontWeight: 700 }}
+                        style={{ color: "#ff8533", textDecoration: "none", fontWeight: 700 }}
                       >
                         @SkillbackBot
                       </a>{" "}
@@ -452,7 +452,7 @@ export default function VerifyPage() {
                       flexShrink: 0,
                     }}
                   />
-                  <span style={{ color: "#818cf8", fontSize: 14, fontWeight: 600 }}>
+                  <span style={{ color: "#ffa366", fontSize: 14, fontWeight: 600 }}>
                     Telegram растауын күтіп тұрмыз...
                   </span>
                   <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
