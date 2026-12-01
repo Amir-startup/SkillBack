@@ -199,7 +199,7 @@ export default function SessionsPage() {
                       <button
                         className="btn btn-sm"
                         style={{
-                          background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                          background: "linear-gradient(135deg, #ff6200, #ff3400)",
                           color: "white",
                           opacity: busy === session.id ? 0.7 : 1,
                         }}

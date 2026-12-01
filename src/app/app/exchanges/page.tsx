@@ -249,12 +249,12 @@ export default function ExchangesPage() {
             <button
               className="btn"
               style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                background: "linear-gradient(135deg, #ff6200, #ff3400)",
                 color: "white",
                 padding: "14px",
                 fontSize: 15,
                 fontWeight: 700,
-                boxShadow: "0 4px 20px rgba(99,102,241,0.3)",
+                boxShadow: "0 4px 20px rgba(255, 75, 0, 0.35)",
                 opacity: busy ? 0.7 : 1,
               }}
               disabled={busy || mentorsList.length === 0}

@@ -95,9 +95,10 @@ export default function AppHome() {
           marginBottom: 32,
           padding: "32px",
           background:
-            "linear-gradient(135deg, rgba(99,102,241,0.15) 0%, rgba(139,92,246,0.1) 100%)",
+            "linear-gradient(135deg, rgba(255, 75, 0, 0.14) 0%, rgba(20, 20, 28, 0.8) 100%)",
           borderRadius: 24,
-          border: "1px solid rgba(99,102,241,0.25)",
+          border: "1px solid rgba(255, 85, 0, 0.28)",
+          boxShadow: "0 0 35px rgba(255, 75, 0, 0.1)",
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
@@ -107,7 +108,7 @@ export default function AppHome() {
                 margin: "0 0 6px",
                 fontSize: 13,
                 fontWeight: 700,
-                color: "#818cf8",
+                color: "#ff8533",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
               }}
@@ -125,7 +126,7 @@ export default function AppHome() {
             >
               {user.name} 👋
             </h1>
-            <p style={{ margin: "8px 0 0", color: "rgba(255,255,255,0.4)", fontSize: 15 }}>
+            <p style={{ margin: "8px 0 0", color: "rgba(255,255,255,0.45)", fontSize: 15 }}>
               Бүгін кімнен үйренгің келеді?
             </p>
           </div>
@@ -134,12 +135,13 @@ export default function AppHome() {
               href="/app/exchanges"
               className="btn"
               style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                background: "linear-gradient(135deg, #ff6200, #ff3600)",
                 color: "white",
-                padding: "12px 20px",
+                padding: "12px 22px",
                 fontSize: 14,
                 fontWeight: 700,
-                boxShadow: "0 4px 16px rgba(99,102,241,0.3)",
+                boxShadow: "0 4px 20px rgba(255, 75, 0, 0.4)",
+                border: "1px solid rgba(255, 120, 0, 0.4)",
               }}
             >
               🔄 Алмасу ұсыну
@@ -148,8 +150,8 @@ export default function AppHome() {
               href="/verify"
               className="btn"
               style={{
-                background: "rgba(255,255,255,0.08)",
-                color: "rgba(255,255,255,0.7)",
+                background: "rgba(255,255,255,0.06)",
+                color: "rgba(255,255,255,0.8)",
                 border: "1px solid rgba(255,255,255,0.12)",
                 padding: "12px 20px",
                 fontSize: 14,
@@ -224,7 +226,7 @@ export default function AppHome() {
                   <div
                     className="avatar"
                     style={{
-                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      background: "linear-gradient(135deg, #ff6200, #ff3400)",
                       color: "white",
                       fontWeight: 800,
                       flexShrink: 0,
@@ -259,9 +261,9 @@ export default function AppHome() {
                     href="/app/exchanges"
                     className="btn btn-sm"
                     style={{
-                      background: "rgba(99,102,241,0.15)",
-                      color: "#818cf8",
-                      border: "1px solid rgba(99,102,241,0.25)",
+                      background: "rgba(255, 75, 0, 0.14)",
+                      color: "#ffa366",
+                      border: "1px solid rgba(255, 85, 0, 0.3)",
                       whiteSpace: "nowrap",
                       flexShrink: 0,
                       fontSize: 13,
@@ -367,12 +369,13 @@ export default function AppHome() {
               <div
                 className="avatar"
                 style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                  background: "linear-gradient(135deg, #ff6200, #ff3400)",
                   color: "white",
                   fontWeight: 800,
                   overflow: "hidden",
                   display: "grid",
                   placeItems: "center",
+                  boxShadow: "0 0 16px rgba(255, 75, 0, 0.4)",
                 }}
               >
                 {user.avatar_url ? (
@@ -422,9 +425,9 @@ export default function AppHome() {
                   justifyContent: "center",
                   alignItems: "center",
                   gap: 6,
-                  background: "rgba(99,102,241,0.15)",
-                  color: "#818cf8",
-                  border: "1px solid rgba(99,102,241,0.25)",
+                  background: "rgba(255, 75, 0, 0.14)",
+                  color: "#ffa366",
+                  border: "1px solid rgba(255, 85, 0, 0.3)",
                   textDecoration: "none",
                   fontSize: 13,
                   fontWeight: 700,

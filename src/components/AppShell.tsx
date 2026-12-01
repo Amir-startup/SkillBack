@@ -19,24 +19,25 @@ function Mark() {
   return (
     <span
       style={{
-        width: 26,
-        height: 26,
-        borderRadius: 8,
-        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+        width: 28,
+        height: 28,
+        borderRadius: 9,
+        background: "linear-gradient(135deg, #ff6200, #ff3400)",
         display: "grid",
         placeItems: "center",
         flexShrink: 0,
+        boxShadow: "0 0 14px rgba(255, 75, 0, 0.45)",
       }}
       aria-hidden
     >
-      <svg width="13" height="13" viewBox="0 0 16 16" fill="none">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
         <path
           d="M3 11c1.4-2.6 2.8-4.6 5-4.6S11.6 8.4 13 11"
-          stroke="#C8F169"
-          strokeWidth="1.8"
+          stroke="#ffffff"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="8" cy="4.5" r="1.3" fill="#C8F169" />
+        <circle cx="8" cy="4.5" r="1.5" fill="#ffffff" />
       </svg>
     </span>
   );
@@ -113,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main
         style={{
           minHeight: "100vh",
-          background: "#0d0d1a",
+          background: "#070709",
           display: "grid",
           placeItems: "center",
         }}
@@ -122,8 +123,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           style={{
             width: 40,
             height: 40,
-            border: "3px solid rgba(99,102,241,0.3)",
-            borderTopColor: "#6366f1",
+            border: "3px solid rgba(255, 75, 0, 0.25)",
+            borderTopColor: "#ff5500",
             borderRadius: "50%",
             animation: "spin 0.8s linear infinite",
           }}
@@ -164,7 +165,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </Link>
             ))}
           </nav>
-          <span className="credit">{user.credits} кредит</span>
+          <span
+            className="credit"
+            style={{
+              background: "rgba(255, 75, 0, 0.12)",
+              color: "#ffa366",
+              border: "1px solid rgba(255, 85, 0, 0.3)",
+              fontWeight: 700,
+            }}
+          >
+            {user.credits} кредит
+          </span>
 
           {/* Быстрый переключатель темы */}
           <button
@@ -249,7 +260,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                       width: 40,
                       height: 40,
                       borderRadius: "50%",
-                      background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                      background: "linear-gradient(135deg, #ff6200, #ff3400)",
+                      boxShadow: "0 0 12px rgba(255, 75, 0, 0.4)",
                       display: "grid",
                       placeItems: "center",
                       color: "white",
@@ -295,8 +307,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     textDecoration: "none",
                     fontSize: 13,
                     fontWeight: 600,
-                    background: "rgba(99,102,241,0.15)",
-                    border: "1px solid rgba(99,102,241,0.3)",
+                    background: "rgba(255, 75, 0, 0.14)",
+                    border: "1px solid rgba(255, 85, 0, 0.3)",
                     marginBottom: 6,
                   }}
                 >
