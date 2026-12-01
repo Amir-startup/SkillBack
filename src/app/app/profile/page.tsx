@@ -226,9 +226,10 @@ export default function ProfilePage() {
           style={{
             padding: "32px",
             background:
-              "linear-gradient(135deg, rgba(99,102,241,0.12) 0%, rgba(139,92,246,0.08) 100%)",
-            border: "1px solid rgba(99,102,241,0.25)",
+              "linear-gradient(135deg, rgba(255, 75, 0, 0.12) 0%, rgba(20, 20, 28, 0.8) 100%)",
+            border: "1px solid rgba(255, 85, 0, 0.28)",
             borderRadius: 24,
+            boxShadow: "0 0 35px rgba(255, 75, 0, 0.1)",
           }}
         >
           <div
@@ -247,13 +248,13 @@ export default function ProfilePage() {
                     width: 84,
                     height: 84,
                     borderRadius: 24,
-                    background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                    background: "linear-gradient(135deg, #ff6200, #ff3400)",
                     display: "grid",
                     placeItems: "center",
                     fontSize: 28,
                     fontWeight: 800,
                     color: "white",
-                    boxShadow: "0 8px 24px rgba(99,102,241,0.35)",
+                    boxShadow: "0 8px 24px rgba(255, 75, 0, 0.4)",
                     overflow: "hidden",
                     flexShrink: 0,
                     border: "2px solid rgba(255,255,255,0.15)",
@@ -895,12 +896,13 @@ export default function ProfilePage() {
           <button
             className="btn"
             style={{
-              background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+              background: "linear-gradient(135deg, #ff6200, #ff3600)",
               color: "white",
               padding: "16px",
               fontSize: 16,
               fontWeight: 700,
-              boxShadow: "0 4px 20px rgba(99,102,241,0.3)",
+              boxShadow: "0 4px 24px rgba(255, 75, 0, 0.45)",
+              border: "1px solid rgba(255, 120, 0, 0.4)",
               opacity: saving ? 0.7 : 1,
             }}
             disabled={saving}

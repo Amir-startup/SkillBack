@@ -6,24 +6,25 @@ function Mark() {
   return (
     <span
       style={{
-        width: 28,
-        height: 28,
-        borderRadius: 9,
-        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+        width: 30,
+        height: 30,
+        borderRadius: 10,
+        background: "linear-gradient(135deg, #ff6200, #ff3400)",
         display: "grid",
         placeItems: "center",
         flexShrink: 0,
+        boxShadow: "0 0 16px rgba(255, 75, 0, 0.45)",
       }}
       aria-hidden
     >
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="none">
         <path
           d="M3 11c1.4-2.6 2.8-4.6 5-4.6S11.6 8.4 13 11"
-          stroke="#C8F169"
-          strokeWidth="1.8"
+          stroke="#ffffff"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="8" cy="4.5" r="1.3" fill="#C8F169" />
+        <circle cx="8" cy="4.5" r="1.5" fill="#ffffff" />
       </svg>
     </span>
   );
@@ -33,220 +34,311 @@ export default function HomePage() {
   const loop = [...categories, ...categories];
 
   return (
-    <div className="landing-body">
+    <div className="landing-body" style={{ minHeight: "100vh", position: "relative" }}>
       {/* ─── NAV ─── */}
       <LandingNav />
 
       <main style={{ position: "relative", zIndex: 1 }}>
-        {/* ─── HERO ─── */}
-        <section className="wrap hero">
-          <div>
-            {/* Badge */}
-            <div
+        {/* ─── HERO (Pinterest / Gcore Style: Centered High-Impact + Glowing Circuit Board) ─── */}
+        <section
+          style={{
+            maxWidth: 1140,
+            margin: "0 auto",
+            padding: "54px 20px 20px",
+            textAlign: "center",
+            position: "relative",
+          }}
+        >
+          {/* Subtle Angled Light Beam Streak */}
+          <div
+            style={{
+              position: "absolute",
+              top: "-80px",
+              right: "-40px",
+              width: "550px",
+              height: "450px",
+              background: "radial-gradient(ellipse at 70% 30%, rgba(255, 90, 0, 0.28) 0%, rgba(255, 60, 0, 0.1) 40%, transparent 70%)",
+              filter: "blur(40px)",
+              pointerEvents: "none",
+              zIndex: 0,
+            }}
+          />
+
+          {/* Badge */}
+          <div
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: 8,
+              marginBottom: 24,
+              padding: "6px 16px",
+              borderRadius: 999,
+              background: "rgba(255, 75, 0, 0.12)",
+              border: "1px solid rgba(255, 85, 0, 0.3)",
+              fontSize: 13,
+              fontWeight: 650,
+              color: "#ffa366",
+              boxShadow: "0 0 20px rgba(255, 75, 0, 0.15)",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            <span
               style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                marginBottom: 20,
-                padding: "6px 14px",
+                width: 7,
+                height: 7,
+                borderRadius: "50%",
+                background: "#ff5500",
+                boxShadow: "0 0 10px #ff5500",
+                display: "inline-block",
+              }}
+            />
+            ✦ Жаңа платформа · 100% Тегін дағды алмасу
+          </div>
+
+          {/* Massive Headline */}
+          <h1
+            style={{
+              margin: "0 auto",
+              maxWidth: 920,
+              fontSize: "clamp(44px, 5.8vw, 76px)",
+              lineHeight: 1.04,
+              letterSpacing: "-0.045em",
+              fontWeight: 800,
+              color: "white",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            Біреуін үйрет
+            <span style={{ color: "#ff6a00" }}> — </span>
+            басқасын үйрен
+          </h1>
+
+          {/* Centered Lede */}
+          <p
+            style={{
+              margin: "20px auto 0",
+              maxWidth: 640,
+              color: "rgba(255, 255, 255, 0.6)",
+              fontSize: 17,
+              lineHeight: 1.6,
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            Skillback әртүрлі нәрсені білетін адамдарды байланыстырады. Өз дағдыңды үйрет,
+            уақыт кредиттерін жина да, оларды кез келген тәлімгерден сабақ алуға жұмса.
+          </p>
+
+          {/* Dual Action Buttons (Pinterest Style) */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              alignItems: "center",
+              gap: 14,
+              marginTop: 32,
+              flexWrap: "wrap",
+              position: "relative",
+              zIndex: 1,
+            }}
+          >
+            <Link
+              className="btn"
+              href="/signup"
+              style={{
+                background: "linear-gradient(135deg, #ff6200, #ff3600)",
+                color: "white",
+                padding: "14px 32px",
+                fontSize: 15,
+                fontWeight: 700,
                 borderRadius: 999,
-                background: "rgba(99,102,241,0.12)",
-                border: "1px solid rgba(99,102,241,0.25)",
-                fontSize: 13,
-                fontWeight: 650,
-                color: "#818cf8",
+                boxShadow: "0 0 28px rgba(255, 75, 0, 0.45)",
+                border: "1px solid rgba(255, 120, 0, 0.4)",
               }}
             >
-              <span
-                style={{
-                  width: 8,
-                  height: 8,
-                  borderRadius: "50%",
-                  background: "#c8f169",
-                  boxShadow: "0 0 0 4px rgba(200,241,105,0.25)",
-                  display: "inline-block",
-                }}
-              />
-              Ақшасыз білім алмасу
-            </div>
-
-            <h1
+              Бастау →
+            </Link>
+            <Link
+              className="btn btn-dark"
+              href="#how"
               style={{
-                margin: 0,
-                fontSize: "clamp(48px, 6vw, 80px)",
-                lineHeight: 0.95,
-                letterSpacing: "-0.055em",
-                fontWeight: 800,
+                padding: "14px 28px",
+                fontSize: 15,
+                fontWeight: 600,
+                borderRadius: 999,
               }}
             >
-              <span className="hero-title">Біреуін үйрет</span>
-              <br />
-              <span style={{ color: "rgba(255,255,255,0.9)" }}>
-                — басқасын үйрен
-              </span>
-            </h1>
+              Қалай жұмыс істейді?
+            </Link>
+          </div>
 
-            <p className="lede">
-              Skillback әртүрлі нәрсені білетін адамдарды байланыстырады. Өз
-              дағдыңды үйрет, уақыт кредиттерін жина да, оларды басқалардан
-              сабақ алуға жұмса.
-            </p>
-
-            <div className="hero-actions">
-              <Link
-                className="btn"
-                href="/signup"
-                style={{
-                  background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
-                  color: "white",
-                  padding: "14px 28px",
-                  fontSize: 16,
-                  boxShadow: "0 8px 32px rgba(99,102,241,0.4)",
-                }}
-              >
-                Үйренгім келеді →
-              </Link>
-              <Link
-                className="btn"
-                href="/signup"
-                style={{
-                  background: "rgba(255,255,255,0.08)",
-                  color: "rgba(255,255,255,0.8)",
-                  border: "1px solid rgba(255,255,255,0.15)",
-                  padding: "14px 28px",
-                  fontSize: 16,
-                }}
-              >
-                Үйрете аламын
-              </Link>
-            </div>
-
-            <p className="fine">
-              Бір сағат сабақ өткізсең — 1 кредит аласың. Кредитті кез келген
-              тәлімгерден бір сағат сабаққа жұмсауға болады.
-            </p>
-
-            {/* Stats row */}
+          {/* ─── PINTEREST / GCORE EDGE CIRCUIT VISUAL ─── */}
+          <div className="edge-container">
+            {/* Ambient orange light beam inside container */}
             <div
               style={{
-                display: "flex",
-                gap: 32,
-                marginTop: 32,
-                paddingTop: 28,
-                borderTop: "1px solid rgba(255,255,255,0.08)",
+                position: "absolute",
+                top: 0,
+                right: 0,
+                width: "60%",
+                height: "100%",
+                background: "linear-gradient(135deg, transparent 40%, rgba(255, 80, 0, 0.15) 60%, transparent 90%)",
+                pointerEvents: "none",
+              }}
+            />
+
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "1fr auto 1fr",
+                alignItems: "center",
+                gap: 20,
+                position: "relative",
+                zIndex: 2,
               }}
             >
-              {[
-                { n: "1 200+", label: "тіркелген пайдаланушы" },
-                { n: "4 800+", label: "сабақ өткізілді" },
-                { n: "98%", label: "қанағаттану" },
-              ].map((s) => (
-                <div key={s.label}>
-                  <div
-                    style={{
-                      fontSize: 24,
-                      fontWeight: 800,
-                      color: "white",
-                      letterSpacing: "-0.04em",
-                    }}
-                  >
-                    {s.n}
-                  </div>
-                  <div
-                    style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}
-                  >
-                    {s.label}
+              {/* Left Skill Nodes */}
+              <div style={{ display: "grid", gap: 14, justifyItems: "end" }}>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>🎨</span>
+                  <span>Figma & UI-дизайн</span>
+                </div>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>🐍</span>
+                  <span>Python & Жасанды интеллект</span>
+                </div>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>📊</span>
+                  <span>Excel & Аналитика</span>
+                </div>
+              </div>
+
+              {/* Central Core Microchip (AI / SKILL CORE) */}
+              <div style={{ position: "relative", padding: "0 10px" }}>
+                <div className="edge-chip">
+                  <div style={{ textAlign: "center" }}>
+                    <div style={{ fontSize: 11, fontWeight: 800, color: "#ff8533", letterSpacing: "0.12em" }}>
+                      SKILL
+                    </div>
+                    <div style={{ fontSize: 20, fontWeight: 900, color: "white", letterSpacing: "0.05em" }}>
+                      CORE
+                    </div>
                   </div>
                 </div>
-              ))}
+
+                {/* Microchip Connectors Pins */}
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "center",
+                    gap: 6,
+                    marginTop: 6,
+                  }}
+                >
+                  {[1, 2, 3, 4, 5].map((p) => (
+                    <span
+                      key={p}
+                      style={{
+                        width: 3,
+                        height: 10,
+                        background: "linear-gradient(180deg, #ff6a00, transparent)",
+                        borderRadius: 2,
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              {/* Right Skill Nodes */}
+              <div style={{ display: "grid", gap: 14, justifyItems: "start" }}>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>🇬🇧</span>
+                  <span>Ағылшын тілі & IELTS</span>
+                </div>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>🎸</span>
+                  <span>Гитара & Сольфеджио</span>
+                </div>
+                <div className="edge-node">
+                  <span style={{ fontSize: 18 }}>🚀</span>
+                  <span>Цифрлық маркетинг & SMM</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Live Exchange Match Banner below circuit */}
+            <div
+              style={{
+                marginTop: 28,
+                padding: "14px 20px",
+                borderRadius: 16,
+                background: "rgba(255, 255, 255, 0.03)",
+                border: "1px solid rgba(255, 255, 255, 0.06)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+                gap: 12,
+              }}
+            >
+              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                <span className="pill pill-lime">Жұп табылды · 94%</span>
+                <span style={{ fontSize: 13, color: "rgba(255, 255, 255, 0.7)" }}>
+                  Әлия Қ. (Figma) ⇄ Сен (Excel)
+                </span>
+              </div>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <span className="pill pill-indigo">+1 сағаттық кредит</span>
+                <Link
+                  href="/signup"
+                  style={{
+                    fontSize: 13,
+                    fontWeight: 700,
+                    color: "#ff8533",
+                    textDecoration: "none",
+                  }}
+                >
+                  Қосылу →
+                </Link>
+              </div>
             </div>
           </div>
 
-          {/* Stage / floating cards */}
-          <div className="stage desktop-hero">
-            {/* Session toast */}
-            <article className="float-card session-toast">
-              <div className="pill pill-indigo">Тікелей сабақ · 19:00</div>
-              <h3
-                style={{
-                  margin: "10px 0 4px",
-                  color: "white",
-                  fontSize: 16,
-                  fontWeight: 700,
-                }}
-              >
-                Figma: Auto Layout
-              </h3>
-              <p
-                className="small muted"
-                style={{ margin: 0, color: "rgba(255,255,255,0.4)" }}
-              >
-                Әлия Қ. · сен аласың
-              </p>
-            </article>
-
-            {/* Match card */}
-            <article className="float-card pair">
-              <div className="pair-top">
-                <span className="pill pill-lime">Жұп табылды</span>
-                <span className="pill">Сәйкестік 94%</span>
-              </div>
-              <div className="people">
-                <div className="person">
-                  <div
-                    className="avatar"
-                    style={{ background: "rgba(99,102,241,0.3)", color: "white" }}
-                  >
-                    ТН
-                  </div>
-                  <strong style={{ color: "white" }}>Сен</strong>
-                  <span
-                    className="small"
-                    style={{ color: "rgba(255,255,255,0.4)" }}
-                  >
-                    Үйретесің: Excel
-                  </span>
-                </div>
-                <div className="swap">⇄</div>
+          {/* Stats row */}
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              gap: 48,
+              marginTop: 40,
+              paddingTop: 28,
+              borderTop: "1px solid rgba(255,255,255,0.08)",
+              flexWrap: "wrap",
+            }}
+          >
+            {[
+              { n: "1 200+", label: "Тіркелген қолданушы" },
+              { n: "4 800+", label: "Сабақ өткізілді" },
+              { n: "98%", label: "Қанағаттану көрсеткіші" },
+            ].map((s) => (
+              <div key={s.label} style={{ textAlign: "center" }}>
                 <div
-                  className="person"
-                  style={{ textAlign: "right", alignItems: "flex-end" }}
+                  style={{
+                    fontSize: 26,
+                    fontWeight: 800,
+                    color: "white",
+                    letterSpacing: "-0.04em",
+                  }}
                 >
-                  <div
-                    className="avatar"
-                    style={{ background: "rgba(139,92,246,0.3)", color: "white" }}
-                  >
-                    ӘҚ
-                  </div>
-                  <strong style={{ color: "white" }}>Әлия Қ.</strong>
-                  <span
-                    className="small"
-                    style={{ color: "rgba(255,255,255,0.4)" }}
-                  >
-                    Үйретеді: Figma
-                  </span>
+                  {s.n}
+                </div>
+                <div style={{ fontSize: 13, color: "rgba(255,255,255,0.45)", marginTop: 2 }}>
+                  {s.label}
                 </div>
               </div>
-              <div className="spread">
-                <Link className="btn btn-gradient btn-sm" href="/signup">
-                  Алмасуды ұсыну
-                </Link>
-                <span className="pill pill-lime">+1 кредит</span>
-              </div>
-            </article>
-
-            {/* Credit toast */}
-            <article className="float-card credit-toast">
-              <strong style={{ color: "white", fontSize: 18 }}>
-                12 кредит
-              </strong>
-              <p
-                className="small"
-                style={{ margin: "6px 0 0", color: "rgba(255,255,255,0.4)" }}
-              >
-                1 сағат сабақ = 1 кредит
-              </p>
-            </article>
+            ))}
           </div>
         </section>
 
@@ -672,7 +764,7 @@ export default function HomePage() {
                 }}
               >
                 {[1, 2, 3, 4, 5].map((i) => (
-                  <span key={i} style={{ color: "#c8f169", fontSize: 18 }}>
+                  <span key={i} style={{ color: "#ffaa00", fontSize: 18, filter: "drop-shadow(0 0 4px rgba(255,170,0,0.5))" }}>
                     ★
                   </span>
                 ))}
@@ -752,12 +844,12 @@ export default function HomePage() {
               <p
                 style={{
                   margin: "8px 0 0",
-                  color: "rgba(255,255,255,0.5)",
+                  color: "rgba(255,255,255,0.6)",
                   maxWidth: 480,
                   lineHeight: 1.6,
                 }}
               >
-                Кірер алдында басқа сайттардағыдай қысқа бот тексеруі бар.
+                Кірер алдында қауіпсіздік үшін жылдам верификация бар.
                 Жүйеге тіркеліп, бірден сабақ алмасуды бастаңыз.
               </p>
             </div>
@@ -765,13 +857,15 @@ export default function HomePage() {
               className="btn"
               href="/signup"
               style={{
-                background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                background: "linear-gradient(135deg, #ff6200, #ff3600)",
                 color: "white",
-                padding: "16px 32px",
+                padding: "16px 36px",
                 fontSize: 16,
                 fontWeight: 700,
                 whiteSpace: "nowrap",
-                boxShadow: "0 8px 32px rgba(99,102,241,0.4)",
+                borderRadius: 999,
+                boxShadow: "0 0 36px rgba(255, 75, 0, 0.55)",
+                border: "1px solid rgba(255, 120, 0, 0.4)",
               }}
             >
               Бастау →

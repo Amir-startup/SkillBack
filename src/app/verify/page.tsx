@@ -12,19 +12,20 @@ function Mark() {
         width: 28,
         height: 28,
         borderRadius: 9,
-        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+        background: "linear-gradient(135deg, #ff6200, #ff3400)",
         display: "grid",
         placeItems: "center",
+        boxShadow: "0 0 14px rgba(255, 75, 0, 0.45)",
       }}
     >
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
         <path
           d="M3 11c1.4-2.6 2.8-4.6 5-4.6S11.6 8.4 13 11"
-          stroke="#C8F169"
-          strokeWidth="1.8"
+          stroke="#ffffff"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="8" cy="4.5" r="1.3" fill="#C8F169" />
+        <circle cx="8" cy="4.5" r="1.5" fill="#ffffff" />
       </svg>
     </span>
   );
@@ -322,8 +323,8 @@ export default function VerifyPage() {
               <div
                 style={{
                   margin: "24px 0",
-                  background: "rgba(99,102,241,0.1)",
-                  border: "1px solid rgba(99,102,241,0.3)",
+                  background: "rgba(255, 75, 0, 0.08)",
+                  border: "1px solid rgba(255, 85, 0, 0.28)",
                   borderRadius: 16,
                   padding: "20px 24px",
                 }}
@@ -333,7 +334,7 @@ export default function VerifyPage() {
                     margin: "0 0 10px",
                     fontSize: 12,
                     fontWeight: 700,
-                    color: "rgba(255,255,255,0.4)",
+                    color: "rgba(255,255,255,0.45)",
                     letterSpacing: "0.08em",
                     textTransform: "uppercase",
                   }}
@@ -354,7 +355,7 @@ export default function VerifyPage() {
                       fontWeight: 800,
                       letterSpacing: "0.1em",
                       background:
-                        "linear-gradient(135deg, #818cf8, #a78bfa)",
+                        "linear-gradient(135deg, #ffffff, #ffa366)",
                       WebkitBackgroundClip: "text",
                       WebkitTextFillColor: "transparent",
                       backgroundClip: "text",
@@ -370,10 +371,10 @@ export default function VerifyPage() {
                       padding: "8px 14px",
                       background: copied
                         ? "rgba(34,197,94,0.15)"
-                        : "rgba(99,102,241,0.2)",
-                      border: `1px solid ${copied ? "rgba(34,197,94,0.3)" : "rgba(99,102,241,0.3)"}`,
+                        : "rgba(255, 75, 0, 0.2)",
+                      border: `1px solid ${copied ? "rgba(34,197,94,0.3)" : "rgba(255, 85, 0, 0.4)"}`,
                       borderRadius: 10,
-                      color: copied ? "#86efac" : "#818cf8",
+                      color: copied ? "#86efac" : "#ffa366",
                       fontSize: 13,
                       fontWeight: 700,
                       cursor: "pointer",
@@ -392,14 +393,14 @@ export default function VerifyPage() {
                     color:
                       timeLeft < 60
                         ? "#fca5a5"
-                        : "rgba(255,255,255,0.3)",
+                        : "rgba(255,255,255,0.35)",
                   }}
                 >
                   ⏱ Код{" "}
                   <span
                     style={{
                       fontWeight: 700,
-                      color: timeLeft < 60 ? "#fca5a5" : "#818cf8",
+                      color: timeLeft < 60 ? "#fca5a5" : "#ff8533",
                     }}
                   >
                     {timeStr}
@@ -414,12 +415,13 @@ export default function VerifyPage() {
                   className="btn"
                   style={{
                     width: "100%",
-                    background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+                    background: "linear-gradient(135deg, #ff6200, #ff3600)",
                     color: "white",
                     padding: "14px",
                     fontSize: 15,
                     fontWeight: 700,
-                    boxShadow: "0 8px 24px rgba(99,102,241,0.3)",
+                    boxShadow: "0 0 24px rgba(255, 75, 0, 0.45)",
+                    border: "1px solid rgba(255, 120, 0, 0.4)",
                   }}
                   onClick={startPolling}
                 >
@@ -434,8 +436,8 @@ export default function VerifyPage() {
                     justifyContent: "center",
                     gap: 12,
                     padding: "14px",
-                    background: "rgba(99,102,241,0.1)",
-                    border: "1px solid rgba(99,102,241,0.2)",
+                    background: "rgba(255, 75, 0, 0.1)",
+                    border: "1px solid rgba(255, 85, 0, 0.25)",
                     borderRadius: 16,
                   }}
                 >
@@ -443,8 +445,8 @@ export default function VerifyPage() {
                     style={{
                       width: 20,
                       height: 20,
-                      border: "2px solid rgba(99,102,241,0.3)",
-                      borderTopColor: "#6366f1",
+                      border: "2px solid rgba(255, 75, 0, 0.3)",
+                      borderTopColor: "#ff5500",
                       borderRadius: "50%",
                       animation: "spin 0.8s linear infinite",
                       flexShrink: 0,

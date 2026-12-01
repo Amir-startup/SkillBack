@@ -13,21 +13,22 @@ function Mark() {
         width: 28,
         height: 28,
         borderRadius: 9,
-        background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+        background: "linear-gradient(135deg, #ff6200, #ff3400)",
         display: "grid",
         placeItems: "center",
         flexShrink: 0,
+        boxShadow: "0 0 14px rgba(255, 75, 0, 0.45)",
       }}
       aria-hidden
     >
       <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
         <path
           d="M3 11c1.4-2.6 2.8-4.6 5-4.6S11.6 8.4 13 11"
-          stroke="#C8F169"
-          strokeWidth="1.8"
+          stroke="#ffffff"
+          strokeWidth="2"
           strokeLinecap="round"
         />
-        <circle cx="8" cy="4.5" r="1.3" fill="#C8F169" />
+        <circle cx="8" cy="4.5" r="1.5" fill="#ffffff" />
       </svg>
     </span>
   );
@@ -218,12 +219,13 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
           style={{
             width: "100%",
             marginTop: 16,
-            background: "linear-gradient(135deg, #6366f1, #8b5cf6)",
+            background: "linear-gradient(135deg, #ff6200, #ff3600)",
             color: "white",
             padding: "14px",
             fontSize: 15,
             fontWeight: 700,
-            boxShadow: botPassed ? "0 8px 24px rgba(99,102,241,0.3)" : "none",
+            boxShadow: botPassed ? "0 0 24px rgba(255, 75, 0, 0.45)" : "none",
+            border: "1px solid rgba(255, 120, 0, 0.4)",
             opacity: busy ? 0.7 : 1,
           }}
           disabled={busy}
@@ -237,14 +239,14 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
 
         <p
           className="small"
-          style={{ marginTop: 20, textAlign: "center", color: "rgba(255,255,255,0.3)" }}
+          style={{ marginTop: 20, textAlign: "center", color: "rgba(255,255,255,0.4)" }}
         >
           {mode === "signup" ? (
             <>
               Аккаунтыңыз бар ма?{" "}
               <Link
                 href="/login"
-                style={{ color: "#818cf8", textDecoration: "none" }}
+                style={{ color: "#ff8533", fontWeight: 600, textDecoration: "none" }}
               >
                 Кіру
               </Link>
@@ -254,7 +256,7 @@ export function AuthCard({ mode }: { mode: "login" | "signup" }) {
               Жаңасыз ба?{" "}
               <Link
                 href="/signup"
-                style={{ color: "#818cf8", textDecoration: "none" }}
+                style={{ color: "#ff8533", fontWeight: 600, textDecoration: "none" }}
               >
                 Тіркелу
               </Link>
